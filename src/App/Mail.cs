@@ -154,7 +154,7 @@ partial class Shell {
         System.Threading.ThreadPool.QueueUserWorkItem(_ => {
             bool allOk = true; var letters = new List<Tuple<Game, string[]>>();
             foreach (var g in todo) {
-                try { letters.Add(Tuple.Create(g, WatchLetter(g))); }
+                try { letters.Add(Tuple.Create(g, g.PortWatch ? PortWatchLetter(g) : WatchLetter(g))); }
                 catch { allOk = false; }   // no internet now: tried again later today
             }
             // the letters go in on the window's thread (Mail may be open, reading the list)

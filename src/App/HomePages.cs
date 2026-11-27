@@ -194,6 +194,7 @@ partial class Shell {
         right.Children.Add(chips);
         gpNeeds = new TextBlock { FontSize = 13, Foreground = Ui.Brush(Ui.Muted), TextWrapping = TextWrapping.Wrap, MaxWidth = 720, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(2, 6, 0, 0), LineHeight = 19 };
         right.Children.Add(gpNeeds);
+        BuildPortWatchPanel(right);   // PortWatch.cs
         gpButtonRow = new WrapPanel { Margin = new Thickness(0, 24, 0, 0) };
         AddPageButton("", "Start", () => { if (sel != null) PrimaryAction(sel); });
         AddPageButton("", "Update", () => { if (sel != null && sel.State == State.Update && !running) TryAction("Updating " + sel.Name, () => StartQueue(new List<Game> { sel })); });
@@ -267,6 +268,7 @@ partial class Shell {
         bool missing = g.State == State.Missing || g.State == State.Installing || g.State == State.Converting;
         gpNeeds.Text = missing ? "You need: " + g.Needs : "";
         gpNeeds.Visibility = missing ? Visibility.Visible : Visibility.Collapsed;
+        UpdatePortWatchPanel(g);
         // Start / Install, Update, What's new, folder, backups, Uninstall
         string dummy;
         bool playOk = missing ? g.State == State.Missing && !running : g.ByStore ? g.Inst != null : File.Exists(Engine.PlayFile(g, out dummy, false)) && !g.IsBusy;
@@ -302,6 +304,8 @@ partial class Shell {
             SetPageButton(4, "", "", false, false);
             SetPageButton(5, "\uE74D", "Uninstall", g.Inst != null, g.Inst != null);
         }
+        // a PortWatch game (GTA VI): only the ranking, nothing the launcher can install yet
+        if (g.PortWatch && g.Inst == null) SetPageButton(0, "", "Nothing to install yet", false, true);
         GlowGamePageUpdate(g);
         if (gpIdx >= gpButtons.Count || !gpButtons[gpIdx].Enabled) gpIdx = Math.Max(0, gpButtons.FindIndex(b => b.Enabled && b.Root.Visibility == Visibility.Visible));
         MarkPageButtons();

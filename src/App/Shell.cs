@@ -904,6 +904,7 @@ partial class Shell {
     void PrimaryAction(Game g) {
         if (g != sel) ShowGame(g);
         if (g.App != null) { Sound.Play(Sfx.Select); g.App(); return; }   // one of the launcher's own pages (Apps.cs)
+        if (g.PortWatch && g.Inst == null) { if (homePage != "game") OpenGamePage(); return; }   // GTA VI: nothing to install, its page shows PortWatch (PortWatch.cs)
         if (playing != null && g == playing) { ResumePlaying(g); return; }   // the suspended game: back to it
         if (!askSkip && g.Inst != null && !g.IsBusy && playing == null && Profiles.All.Count > 1 && AskWho() == "game") {
             afterPlayers = () => { askSkip = true; try { PrimaryAction(g); } finally { askSkip = false; } };
