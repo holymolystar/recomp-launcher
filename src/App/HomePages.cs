@@ -211,6 +211,7 @@ partial class Shell {
         AddPageButton("\uE9D9", "Test versions", () => { if (sel != null) ToggleTestVersions(sel); });
         AddPageButton("", "Online play", () => { if (sel != null) OpenOnline(sel); });   // Tailscale.cs
         AddPageButton("", "Pixel art", () => { if (sel != null) OpenPixelArt(sel); });   // draw its icon yourself (PixelArt.cs)
+        AddPageButton("\uE81C", "Versions", () => { if (sel != null) OpenVersions(sel); });   // go back to an older version (Versions.cs)
         right.Children.Add(gpButtonRow);
         gamePage.Children.Add(right);
         GlowGamePage(right);   // the page's layout, in the style's look (GlowPage.cs)
@@ -298,6 +299,7 @@ partial class Shell {
         SetPageButton(12, "\uE9D9", "Test versions: " + (Engine.TestVersions(g) ? "On" : "Off"), canTest && !running, canTest);
         SetPageButton(13, "", "Online play", g.Online == "tailscale", g.Online == "tailscale");
         SetPageButton(14, "", "Pixel art: draw its icon", g.App == null, g.App == null);
+        SetPageButton(15, "\uE81C", "Older versions", CanPickVersion(g) && !running, CanPickVersion(g));
         if (g.ByStore) {
             SetPageButton(0, missing ? "\uE896" : "\uE768", missing ? "Install with " + (g.Store == "epic" ? "Epic" : g.StoreName) : "Start", playOk, true);
             SetPageButton(1, "", "", false, false);

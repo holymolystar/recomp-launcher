@@ -180,7 +180,9 @@ partial class Shell {
             if (name == "Pixel") { OpenPixelArt(sel); return; }        // test: Pixel art on the picked game
             if (name == "Flip") { FlOpen(null); return; }              // test: a new flip book
             if (name == "FlipDemo") { FlDemo(); return; }              // test: draws a ball rolling over six frames and saves it
+            if (name == "FlipTools") { FlDemo(); flTool = 2; FlZone("tools"); return; }   // test: the flip book with its colours open
             if (name == "Friends") { OpenFriendList(); return; }       // test: the friends list
+            if (name == "Saver") { ShowSaver(); return; }              // test: the screensaver
             if (f != null) { padUsed = true; PadPress((int)f.GetValue(null)); }
         };
         t.Start();
@@ -248,11 +250,6 @@ partial class Shell {
         if (PlazaOpen) { PlazaPad(bit); SetHints(); return; }
         if (BtOpen) { BtPad(bit); SetHints(); return; }
         if (PowerOpen) { PowerPad(bit); SetHints(); return; }
-        if (FriendsOpen) {
-            if (bit == Pad.A && Settings.Get("SteamApiKey").Trim().Length == 0) Stores.Open("https://steamcommunity.com/dev/apikey");
-            else if (bit == Pad.B || bit == Pad.A || bit == Pad.Start) CloseFriends();
-            SetHints(); return;
-        }
         if (CreatorOpen) { CreatorPad(bit); return; }
         if (PixelOpen) { PixelPad(bit); return; }   // Pixel art (PixelArt.cs)
         // overlays first
@@ -380,7 +377,6 @@ partial class Shell {
             }
             else if (OskOpen) { }
             else if (ColOpen) { spec.Add(new[] { "A", "Select" }); spec.Add(new[] { "B", "Done" }); }
-            else if (FriendsOpen) { spec.Add(new[] { "B", "Done" }); }
             else if (ListPageOpen) ListPageHints(spec);
             else if (TvOpen) TvHints(spec);
             else if (ChanPrevOpen && view == View.Home) ChanPrevHints(spec);

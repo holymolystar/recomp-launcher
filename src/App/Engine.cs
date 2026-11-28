@@ -148,18 +148,6 @@ static class Engine {
                 r.Version = tagVer(mkTag) ?? fileVer() ?? "?";
                 r.Sub = Directory.Exists(Path.Combine(g.Dir, "content")) ? "Disc set up" : "Disc not set up yet";
                 return r;
-            case "hookshot-old": {
-                // HookshotBuilder.exe installs and updates the builder itself in %LOCALAPPDATA%\HookshotBuilder; the
-                // release it has is in versions\current.txt
-                if (!File.Exists(exe)) return null;
-                string cur = Paths.Expand(@"%LOCALAPPDATA%\HookshotBuilder\versions\current.txt");
-                if (File.Exists(cur)) {
-                    string t = File.ReadAllText(cur).Trim();
-                    if (t.Length > 0) { r.Version = t; r.Tag = t; r.When = File.GetLastWriteTime(cur); return r; }
-                }
-                r.Version = mkTag ?? "?";
-                return r;
-            }
             default:
                 if (!File.Exists(exe)) return null;
                 if (g.Builds != null && g.BuildVersion != null) return BuiltVersion(g, exe, r);
@@ -233,7 +221,7 @@ static class Engine {
     static object Get(string url, ref string token, int timeoutMs = 20000) {
         for (int attempt = 0; ; attempt++) {
             var req = (HttpWebRequest)WebRequest.Create(url);
-            req.UserAgent = "Recomp-Launcher"; req.Accept = "application/json"; req.Timeout = timeoutMs; req.ReadWriteTimeout = timeoutMs;
+            req.UserAgent = "Cove"; req.Accept = "application/json"; req.Timeout = timeoutMs; req.ReadWriteTimeout = timeoutMs;
             req.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
             if (!string.IsNullOrEmpty(token)) req.Headers["Authorization"] = "Bearer " + token;
             try {
@@ -280,6 +268,24 @@ static class Engine {
         if (g.Repo != null) return FetchRepo(g, g.Repo, g.Asset, token);
         return FetchSmo();
     }
+    // every release of a game that has its download, newest first (test versions too when they're on): for going back
+    // to an older version (Versions.cs)
+    public static List<Release> FetchVersions(Game g, string token) {
+        ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+        bool pre = g.Pre || TestVersions(g);
+        string listUrl = "https://api.github.com/repos/" + g.Repo + "/releases?per_page=50";
+        var own = Regex.Match(g.Repo, @"^(https?://[^/]+)/([^/]+/[^/]+?)/?$");
+        if (own.Success) { listUrl = own.Groups[1].Value + "/api/v1/repos/" + own.Groups[2].Value + "/releases?limit=50"; token = null; }
+        var l = new List<Release>();
+        foreach (var x in ((IEnumerable)Get(listUrl, ref token, own.Success ? 60000 : 20000)).Cast<Dictionary<string, object>>()) {
+            if (Json.Bool(x, "draft") || (!pre && Json.Bool(x, "prerelease"))) continue;
+            var asset = PickAsset(x, g.Asset, g.NotAsset); if (asset == null) continue;
+            var r = new Release { Tag = Json.Str(x, "tag_name"), Notes = Json.Str(x, "body"), Date = Json.Str(x, "published_at"), Url = Json.Str(asset, "browser_download_url"), Size = Json.Num(asset, "size") };
+            var m = Sha.Match(Json.Str(asset, "digest") ?? ""); if (m.Success) r.Sha = m.Groups[1].Value;
+            l.Add(r);
+        }
+        return l.OrderByDescending(r => r.Date).ToList();
+    }
     static Release FetchRepo(Game g, string repo, string assetPat, string token) {
         {
             // test versions (pre-releases) too: a project that only makes those, or the game page's Test versions switch
@@ -314,7 +320,7 @@ static class Engine {
                     var sums = shaFile == null ? relAssets.FirstOrDefault(a => Regex.IsMatch(Json.Str(a, "name") ?? "", @"^(SHA256SUMS|sha256sums)(\.txt)?$")) : null;
                     if (shaFile != null || sums != null) try {
                         using (var wc = new WebClient()) {
-                            wc.Headers.Add("User-Agent", "Recomp-Launcher");
+                            wc.Headers.Add("User-Agent", "Cove");
                             string text = wc.DownloadString(Json.Str(shaFile ?? sums, "browser_download_url"));
                             Group h = null;
                             if (shaFile != null) h = Regex.Match(text, "[0-9a-fA-F]{64}");

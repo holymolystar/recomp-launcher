@@ -17,14 +17,14 @@ using Path = System.IO.Path;
 namespace RecompLauncher {
 
 static class Album {
-    public static string Dir { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Recomp Launcher"); } }
+    public static string Dir { get { return Brand.Pictures; } }
     // every screenshot, newest first: (file, game's folder name)
     public static List<Tuple<string, string>> All() {
         var r = new List<Tuple<string, string>>();
         try {
             if (!Directory.Exists(Dir)) return r;
             foreach (var d in Directory.GetDirectories(Dir))
-                foreach (var f in Directory.GetFiles(d, "*.png")) r.Add(Tuple.Create(f, Path.GetFileName(d)));
+                foreach (var f in Directory.GetFiles(d, "*.png")) { if (f.EndsWith(".flip.png", StringComparison.OrdinalIgnoreCase)) continue; r.Add(Tuple.Create(f, Path.GetFileName(d))); }   // not Flip book's frame sheets
         } catch { }
         return r.OrderByDescending(x => File.GetLastWriteTimeUtc(x.Item1)).ToList();
     }

@@ -44,11 +44,6 @@ partial class Shell {
         consoleFilter = p ?? "all"; Sound.Play(Sfx.Move);
         UpdateChips(); ApplyFilter(); QueueScroll(); SetHints();
     }
-    void CycleConsole(int dir) {
-        var l = ConsoleChoices().Select(c => c[0]).ToList();
-        int i = (Math.Max(0, l.IndexOf(consoleFilter)) + dir + l.Count) % l.Count;
-        SetConsole(l[i]);
-    }
 
     // ---------- the two dropdowns ----------
     Border showPill, consolePill, sortPill; TextBlock showPillText, consolePillText, sortPillText;

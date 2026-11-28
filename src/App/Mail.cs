@@ -167,7 +167,7 @@ partial class Shell {
     static string GitHubGet(string url) {
         System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12;
         var r = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(url);
-        r.UserAgent = "RecompLauncher"; r.Accept = url.Contains("raw.githubusercontent") ? "*/*" : "application/vnd.github+json"; r.Timeout = 20000;
+        r.UserAgent = "Cove"; r.Accept = url.Contains("raw.githubusercontent") ? "*/*" : "application/vnd.github+json"; r.Timeout = 20000;
         using (var resp = r.GetResponse()) using (var sr = new System.IO.StreamReader(resp.GetResponseStream(), System.Text.Encoding.UTF8)) return sr.ReadToEnd();
     }
     // kind, title, text

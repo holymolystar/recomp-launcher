@@ -130,7 +130,7 @@ partial class Shell {
     }
     void Log(string text, string color = null) {
         // finished installs and updates also show by the clock while the launcher waits in the tray
-        if (color == Ui.Teal && text != null && (text.Contains(" updated to ") || text.Contains(" is installed"))) Notify("Recomp Launcher", text);
+        if (color == Ui.Teal && text != null && (text.Contains(" updated to ") || text.Contains(" is installed"))) Notify(Brand.Name, text);
         var p = new Paragraph { Margin = new Thickness(0, 0, 0, 4) };
         p.Inlines.Add(new Run(DateTime.Now.ToString("HH:mm:ss") + "    ") { Foreground = Ui.Brush(Ui.Dim), FontSize = 11.5 });
         var r = new Run(text ?? ""); if (color != null) r.Foreground = Ui.Brush(color);
@@ -271,7 +271,7 @@ partial class Shell {
         }
         libCount.Text = n + (n == 1 ? " game" : " games");
     }
-    static string StartupLink { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "Recomp Launcher.lnk"); } }
+    static string StartupLink { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), Brand.Name + ".lnk"); } }
     TextBlock Heading(string text, bool first) {
         return new TextBlock { Text = text, FontSize = 10.5, FontWeight = FontWeights.Bold, Foreground = Ui.Brush(Ui.Teal), Margin = new Thickness(0, first ? 4 : 18, 0, 4) };
     }
@@ -283,6 +283,7 @@ partial class Shell {
         themeGrid = new UniformGrid { Columns = 3 };
         foreach (var th in Theme.All.Where(t => t.Style == Theme.Style)) themeGrid.Children.Add(ThemeSwatch(th));
         rows.Children.Add(themeGrid);
+        rows.Children.Add(ChoiceRow("Seasons", "Seasons on Home", "Snow in winter, blossom in spring, fireflies in summer, leaves in autumn, confetti at New Year; a sleigh bell in the sounds in December.", 0, new[] { "on", "off" }, new[] { "On", "Off" }));
         rows = SetSection("General", "\uE713", "What happens when a game starts, how the launcher opens, and update checks.");
         rows.Children.Add(ChoiceRow("OnPlay", "When a game starts", "Play time is counted either way. In the tray the launcher uses almost no memory, and it comes back by itself when the game closes.", 1,
             new[] { "stay", "close", "tray" }, new[] { "Stay open", "Close", "Wait in the tray" }));
@@ -294,6 +295,8 @@ partial class Shell {
             new[] { "game", "start", "never" }, new[] { "Each game", "At start", "Never" }));
         rows.Children.Add(ChoiceRow("InputMode", "Controls", "Controller: made for a controller, with its buttons named along the bottom. Mouse: the same screens, but the bar along the bottom is always there as buttons to click, the item under the pointer is the picked one, and the mouse wheel moves along Home's row. A controller keeps working either way.", 0,
             new[] { "pad", "mouse" }, new[] { "Controller", "Mouse" }));
+        rows.Children.Add(ChoiceRow("TvApp", "TV & Movies", "The TV & Movies centre on Home: your own TV provider's channels, guide and films. Off takes it away (what you set up in it is kept). The launcher opens again.", 0,
+            new[] { "on", "off" }, new[] { "On", "Off" }));
         // the weather: a town, and the unit
         var wrow = new Grid { Margin = new Thickness(0, 8, 0, 8) };
         wrow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) }); wrow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(220) });
@@ -316,6 +319,7 @@ partial class Shell {
             new[] { "off", "30", "60", "90", "120" }, new[] { "Off", "30 min", "1 h", "1 h 30", "2 h" }));
         rows.Children.Add(ChoiceRow("Screensaver", "Screensaver", "After this long untouched on Home, the screen dims to a clock. Any button wakes it.", 2,
             new[] { "off", "3", "5", "10" }, new[] { "Off", "3 min", "5 min", "10 min" }));
+        rows.Children.Add(ChoiceRow("SaverPictures", "Screensaver shows", "Your screenshots from the Album, one after another (the lights when there are none yet), or the drifting lights.", 0, new[] { "on", "off" }, new[] { "Your screenshots", "Lights" }));
         rows.Children.Add(ChoiceRow("StartAnim", "Start-up animation", "The logo and a short chime as the launcher opens (about a second; a click or any key skips it).", 0,
             new[] { "on", "off" }, new[] { "On", "Off" }));
         rows.Children.Add(ChoiceRow("SteamLibrary", "Steam games", "Your library: every game you own on Steam gets a tile in All games (installed ones on Home too), installed and started through Steam. The launcher reopens when you save a change here.", 0,
@@ -405,7 +409,7 @@ partial class Shell {
 
         rows = SetSection("Discord", "\uE8BD", "Optional: show what you play on your Discord profile.");
         rows.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 11.5, Foreground = Ui.Brush(Ui.Muted), Margin = new Thickness(0, 0, 0, 8),
-            Text = "While a game from the launcher runs, Discord shows \"Playing Recomp Launcher\" with the game's name, for how long, and its picture. Discord needs an application of your own for this: at discord.com/developers/applications press New Application, name it Recomp Launcher (that name is what Discord shows), create it, and copy its Application ID here. Discord has to be open on this PC." });
+            Text = "While a game from the launcher runs, Discord shows \"Playing " + Brand.Name + "\" with the game's name, for how long, and its picture. Discord needs an application of your own for this: at discord.com/developers/applications press New Application, name it Recomp Launcher (that name is what Discord shows), create it, and copy its Application ID here. Discord has to be open on this PC." });
         discordBox = new TextBox { Height = 38, FontSize = 13, Padding = new Thickness(10, 0, 10, 0), VerticalContentAlignment = VerticalAlignment.Center,
             Background = Ui.Brush("#0A0E11"), Foreground = Ui.Brush(Ui.Text), BorderBrush = Ui.Brush("#26333C"), CaretBrush = Ui.Brush(Ui.Text) };
         var dSite = MakeButton("Open Discord");
@@ -558,7 +562,7 @@ partial class Shell {
         FillRemoteInfo();
         tokenCheck.Text = tokenBox.Password.Length > 0 ? "A token is saved." : ""; tokenCheck.Foreground = Ui.Brush(Ui.Muted);
         foreach (var g in LibGames()) SetToggle(showToggles[g.Id], !g.Hidden, true);
-        autoHideWas = Settings.Get("StoreAutoHide"); renderWas = Settings.Get("Render"); monitorWas = Settings.Get("Monitor"); storesWas = Settings.Get("SteamLibrary") + "|" + Settings.Get("OtherStores");
+        autoHideWas = Settings.Get("StoreAutoHide"); renderWas = Settings.Get("Render"); monitorWas = Settings.Get("Monitor"); storesWas = Settings.Get("SteamLibrary") + "|" + Settings.Get("OtherStores") + "|" + Settings.Get("TvApp");
         pickedTheme = Theme.Current.Id; PickStyle(Theme.Style);
         fb.Visibility = Visibility.Collapsed;
         ShowCard("SettingsLayer", "SettingsCard");
@@ -594,7 +598,7 @@ partial class Shell {
         W.Dispatcher.BeginInvoke(new Action(() => FetchWeather()));   // with the unit saved below too
         Settings.Set("DiscordAppId", new string(discordBox.Text.Where(char.IsDigit).ToArray()));
         W.Dispatcher.BeginInvoke(new Action(ApplyRemote));   // after the choices below are saved too
-        if (Settings.Get("SteamApiKey") != steamKeyBox.Password.Trim()) { Settings.Set("SteamApiKey", steamKeyBox.Password.Trim()); frLast = null; frAt = DateTime.MinValue; }
+        if (Settings.Get("SteamApiKey") != steamKeyBox.Password.Trim()) { Settings.Set("SteamApiKey", steamKeyBox.Password.Trim()); }
         try {
             if (optStartup.On != StartsWithWindows() || (optStartup.On && File.Exists(StartupLink))) SetStartsWithWindows(optStartup.On);   // SystemPage.cs
         } catch (Exception e) { Log("Couldn't change the Startup folder: " + e.Message, Ui.Red); }
@@ -605,7 +609,7 @@ partial class Shell {
         Settings.Save();
         // a new theme: the launcher opens again in it (the window is built in its colours); the same when the stores
         // whose games it lists changed (the library is read as it opens)
-        if (newTheme || renderWas != Settings.Get("Render") || storesWas != Settings.Get("SteamLibrary") + "|" + Settings.Get("OtherStores")) {
+        if (newTheme || renderWas != Settings.Get("Render") || storesWas != Settings.Get("SteamLibrary") + "|" + Settings.Get("OtherStores") + "|" + Settings.Get("TvApp")) {
             Settings.Set("LastGame", sel.Id); Settings.Save();
             try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(System.Reflection.Assembly.GetExecutingAssembly().Location, "-Restart -Select " + sel.Id + (isFull ? " -Full" : "")) { WorkingDirectory = Paths.Root }); } catch { }
             W.Close();
@@ -620,13 +624,6 @@ partial class Shell {
         CloseSettings();
         ShowGame(sel);
         CheckAll(false);
-    }
-    static void MakeShortcut(string link) {
-        string exe = Path.Combine(Paths.Root, "Recomp Launcher.exe");
-        var shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-        dynamic sc = shell.GetType().InvokeMember("CreateShortcut", System.Reflection.BindingFlags.InvokeMethod, null, shell, new object[] { link });
-        sc.TargetPath = exe; sc.WorkingDirectory = Paths.Root; sc.IconLocation = exe + ",0"; sc.Description = "Recomp Launcher";
-        sc.Save();
     }
     void TestToken() {
         string tok = tokenBox.Password.Trim();
@@ -877,7 +874,7 @@ partial class Shell {
     void CloseUninstall() { HideCard("UninstLayer", "UninstCard"); }
     void ConfirmUninstall() {
         var g = uninstGame; if (g == null) return;
-        if (Engine.RunsFrom(g.Dir)) { MessageBox.Show(W, "Close " + g.Name + " first: it's still running.", "Recomp Launcher", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        if (Engine.RunsFrom(g.Dir)) { MessageBox.Show(W, "Close " + g.Name + " first: it's still running.", Brand.Name, MessageBoxButton.OK, MessageBoxImage.Information); return; }
         CloseUninstall();
         RunJobs(new List<Job> { new Job { G = g, Kind = "uninstall", KeepSaves = keepSaves.On && !string.IsNullOrEmpty(g.Saves) } });
     }

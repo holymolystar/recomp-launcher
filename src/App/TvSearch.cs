@@ -30,7 +30,7 @@ partial class Shell {
     readonly List<Border> tvKeys = new List<Border>(); readonly List<string> tvKeyVals = new List<string>();
     readonly List<Border> tvResTiles = new List<Border>(); List<TvItem> tvResItems = new List<TvItem>();
     readonly List<Border> tvRecentRows = new List<Border>(); readonly List<string> tvRecentVals = new List<string>();
-    string tvSearchZone = "keys"; int tvKeyIdx, tvResIdx, tvRecentIdx; Border tvResMarked, tvKeyMarked;
+    string tvSearchZone = "keys"; int tvKeyIdx, tvResIdx, tvRecentIdx; Border tvResMarked;
     string tvQuery = ""; DispatcherTimer tvSearchTimer; int tvSearchGen;
     List<TvItem> tvSearchPopular = new List<TvItem>();
     const int TvKeyCols = 6;

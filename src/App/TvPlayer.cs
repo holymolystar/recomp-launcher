@@ -94,7 +94,7 @@ partial class Shell {
         var bottom = BuildTvControls(); Grid.SetRow(bottom, 2);
         tvOverlayRoot.Children.Add(bottom);
         tvOverlay = new Window { WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent, ShowInTaskbar = false, ShowActivated = false, ResizeMode = ResizeMode.NoResize,
-            Content = TvWrapOverlay(tvOverlayRoot) /* with the pause screen under the controls (TvPauseScreen.cs) */, Owner = W, Title = "Recomp Launcher player", Focusable = false };
+            Content = TvWrapOverlay(tvOverlayRoot) /* with the pause screen under the controls (TvPauseScreen.cs) */, Owner = W, Title = "Cove player", Focusable = false };
         tvOverlay.SourceInitialized += (s, e) => {
             // never takes the keyboard from the launcher (clicks still work)
             var h = new WindowInteropHelper(tvOverlay).Handle;
@@ -327,10 +327,6 @@ partial class Shell {
     void TvLeaveForDialog(bool going) {
         if (going) { tvTrackCard.Visibility = Visibility.Collapsed; if (tvOverlay != null) tvOverlay.Hide(); W.Topmost = false; }
         else { TvWake(); if (isFull) W.Topmost = W.IsActive; }
-    }
-    void TvTrackRowText(int i, string text) {
-        if (i < 0 || i >= tvTrackRows.Count) return;
-        var t = ((Grid)tvTrackRows[i].Child).Children.OfType<TextBlock>().LastOrDefault(); if (t != null) t.Text = text;
     }
     void TvMarkTracks() {
         for (int i = 0; i < tvTrackRows.Count; i++) {

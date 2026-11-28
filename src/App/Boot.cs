@@ -36,7 +36,7 @@ partial class Shell {
         var img = bootImg = new Image { Source = logo ?? W.Icon, Width = 132, Height = 132, RenderTransformOrigin = new Point(0.5, 0.5), RenderTransform = new ScaleTransform(1, 1) };
         RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
         center.Children.Add(img);
-        var name = bootName = new TextBlock { Text = "R E C O M P   L A U N C H E R", FontSize = 15, FontFamily = Ui.Semi, Foreground = new SolidColorBrush(ink), Opacity = 0,
+        var name = bootName = new TextBlock { Text = "C  O  V  E", FontSize = 15, FontFamily = Ui.Semi, Foreground = new SolidColorBrush(ink), Opacity = 0,
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 330, 0, 0) };   // under the ring at its widest
         layer.Children.Add(center); layer.Children.Add(name);
         layer.LayoutTransform = N<Grid>("Main").LayoutTransform;

@@ -233,7 +233,7 @@ partial class Shell {
     void TvReport(TvItem it) {
         string host = ""; try { host = new Uri(TvUrl(it) ?? "").Host; } catch { }
         var sb = new StringBuilder();
-        sb.AppendLine("Recomp Launcher TV & Movies problem report");
+        sb.AppendLine(Brand.Name + " TV & Movies problem report");
         sb.AppendLine("When: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
         sb.AppendLine("What: " + it.Title + " (" + it.Kind + (it.Group != null ? ", " + it.Group : "") + ")");
         sb.AppendLine("Profile: " + (tvAcc == null ? "free" : (tvAcc.Type == "xtream" ? "IPTV login" : "playlist link")));

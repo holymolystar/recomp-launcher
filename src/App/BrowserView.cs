@@ -68,7 +68,7 @@ partial class Shell {
     void OpenBrowserView(string url) {
         if (bvLayer == null) BuildBrowserView();
         if (bv == null) {
-            string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"RecompLauncher\browser");
+            string data = Brand.Local("browser");
             bv = new WebView2 { CreationProperties = new CoreWebView2CreationProperties { UserDataFolder = data }, DefaultBackgroundColor = System.Drawing.Color.FromArgb(10, 14, 17) };
             bv.CoreWebView2InitializationCompleted += (s, e) => {
                 if (!e.IsSuccess) { SetStep("The browser didn't start: " + (e.InitializationException != null ? e.InitializationException.Message : "?"), Ui.Red); return; }

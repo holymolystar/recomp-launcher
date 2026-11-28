@@ -97,14 +97,14 @@ static class Stores {
             try {
                 if (url == null && g.Store == "gog") {
                     using (var wc = new WebClient()) {
-                        wc.Headers[HttpRequestHeader.UserAgent] = "RecompLauncher";
+                        wc.Headers[HttpRequestHeader.UserAgent] = "Cove";
                         var m = Regex.Match(wc.DownloadString("https://api.gog.com/v2/games/" + g.StoreId), "\"" + gogKey + "\":\\{\"href\":\"([^\"]+)\"");
                         if (m.Success) url = m.Groups[1].Value.Replace("\\/", "/");
                     }
                 }
                 if (url == null) return;
                 Directory.CreateDirectory(ArtDir);
-                using (var wc = new WebClient()) { wc.Headers[HttpRequestHeader.UserAgent] = "RecompLauncher"; wc.DownloadFile(url, file + ".part"); }
+                using (var wc = new WebClient()) { wc.Headers[HttpRequestHeader.UserAgent] = "Cove"; wc.DownloadFile(url, file + ".part"); }
                 if (File.Exists(file)) File.Delete(file);
                 File.Move(file + ".part", file);
                 if (done != null) done(g);

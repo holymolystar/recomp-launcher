@@ -46,7 +46,7 @@ static class PortWatch {
     public static string Get() {
         System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12;
         var r = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(Feed);
-        r.UserAgent = "RecompLauncher"; r.Timeout = 20000;
+        r.UserAgent = "Cove"; r.Timeout = 20000;
         using (var resp = r.GetResponse()) using (var sr = new StreamReader(resp.GetResponseStream(), System.Text.Encoding.UTF8)) return sr.ReadToEnd();
     }
     public static void Read(string text) {

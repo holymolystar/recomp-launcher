@@ -41,8 +41,8 @@ class TvRow {
 
 partial class Shell {
     Grid tvLayer, tvContent, tvDetail, tvPlayer; StackPanel tvRail, tvRows, tvHeroBtns, tvDetailBtns, tvEpisodes; ScrollViewer tvScroll, tvEpScroll;
-    Image tvHeroImg, tvDetailImg, tvDetailPoster; TextBlock tvHeroKicker, tvHeroTitle, tvHeroMeta, tvHeroPlot, tvDetailTitle, tvDetailMeta, tvDetailPlot, tvDetailSeason, tvStatus, tvPageTitle;
-    Border tvRailHost; WebView2 tvWeb; Border tvWebHost;
+    Image tvHeroImg, tvDetailImg, tvDetailPoster; TextBlock tvHeroKicker, tvHeroTitle, tvHeroMeta, tvHeroPlot, tvDetailTitle, tvDetailMeta, tvDetailPlot, tvStatus, tvPageTitle;
+    Border tvRailHost;
     readonly List<Border> tvRailItems = new List<Border>(); readonly List<string> tvRailIds = new List<string>();
     readonly List<TvRow> tvRowList = new List<TvRow>(); readonly List<Border> tvHeroButtons = new List<Border>(), tvDetailButtons = new List<Border>(), tvEpisodeRows = new List<Border>();
     string tvPage = "home", tvZone = "rows"; int tvRailIdx = 1, tvRowIdx, tvHeroIdx, tvDetailIdx, tvEpIdx, tvSeason;
@@ -302,39 +302,7 @@ partial class Shell {
             }
         }
     }
-    static string TvGroupName(string g) {
-        switch ((g ?? "").ToLowerInvariant()) {
-            case "general": return "algemeen"; case "news": return "nieuws"; case "music": return "muziek"; case "kids": return "kinderen"; case "religious": return "religie";
-            case "sports": return "sport"; case "entertainment": return "entertainment"; case "documentary": return "documentaires"; case "movies": return "films"; case "series": return "series";
-        }
-        return (g ?? "overig").ToLowerInvariant();
-    }
     TvRow TvRowOf(string title, IEnumerable<TvItem> items, bool wide) { return new TvRow { Title = title, Items = items.ToList(), Wide = wide }; }
-    List<TvRow> TvHomeRows() {
-        var rows = new List<TvRow>();
-        var cont = TvStore.Continue(); if (cont.Count > 0) rows.Add(TvRowOf("Continue watching", cont, false));
-        var free = TvSources; List<TvItem> nl;
-        if (free.TryGetValue("NPO", out nl)) rows.Add(TvRowOf("NPO, live", nl, true));
-        if (free.TryGetValue("Regional", out nl)) rows.Add(TvRowOf("Regional TV, live", nl.Take(30), true));
-        if (tvAcc != null) {
-            try {
-                if (!tvAcc.Loaded) TvSource.LoadAccount(tvAcc);
-                var favs = tvAcc.Live.Concat(tvAcc.Movies).Concat(tvAcc.Series).Where(TvStore.IsFav).Take(40).ToList();
-                if (favs.Count > 0) rows.Add(TvRowOf("My list", favs, false));
-                if (tvAcc.Movies.Count > 0) rows.Add(TvRowOf("New films on " + tvAcc.Name, tvAcc.Movies.Take(40), false));
-                if (tvAcc.Series.Count > 0) rows.Add(TvRowOf("Series on " + tvAcc.Name, tvAcc.Series.Take(40), false));
-                if (tvAcc.Live.Count > 0) rows.Add(TvRowOf("Live on " + tvAcc.Name, tvAcc.Live.Take(30), true));
-            } catch { }
-        }
-        TvLib();
-        if (tvLibMovies.Count > 0) rows.Add(TvRowOf("Your films", tvLibMovies.Take(40), false));
-        if (tvLibSeries.Count > 0) rows.Add(TvRowOf("Your series", tvLibSeries.Take(40), false));
-        return rows;
-    }
-    List<TvItem> TvServices() {
-        return TvSource.Services.Select(s => new TvItem { Kind = "service", Title = s[1], Url = s[2], Group = s[0], Plot = s[5], Image = null, Genre = s[3] + "|" + s[4] }).ToList();
-    }
-    List<TvRow> TvServiceRows() { return TvServices().GroupBy(s => s.Group).Select(g => TvRowOf(g.Key, g, true)).ToList(); }
     void TvLib() { if (tvLibMovies == null) { List<TvItem> m, s; TvSource.ScanLibrary(out m, out s); tvLibMovies = m; tvLibSeries = s; } }
     List<TvRow> TvLibraryRows() {
         var rows = new List<TvRow>();
@@ -969,14 +937,6 @@ partial class Shell {
         TvOpenAccountPage();
     }
     void TvOpenAccountPage() { TvOpenProfilePage(); }
-    void TvOpenAccountCard() {
-        if (tvAccPage == null) {
-            tvAccPage = MakeListPage("TvAccount", "MY IPTV", "Your IPTV login", 640, null);
-            tvAccPage.Layer.SetValue(Panel.ZIndexProperty, 900);
-            tvAccPage.Fill = TvFillAccountForm;
-        }
-        OpenListPage(tvAccPage);
-    }
     void TvFillAccountForm() {
         if (TvProfPageOpen) { TvFillProfilePage(); return; }
         if (tvAccPicking) { TvFillAvatarPicker(); return; }

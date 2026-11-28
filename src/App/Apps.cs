@@ -44,7 +44,8 @@ partial class Shell {
         };
         int rank = 5000;
         foreach (var a in apps) {
-            var g = new Game { Id = (string)a[0], Name = (string)a[1], Short = (string)a[1], Source = "RECOMP LAUNCHER", Series = "apps", Rank = rank++, Exe = "", CheckFile = "",
+            if ((string)a[0] == "app-tv" && Settings.Get("TvApp") == "off") continue;   // Settings > General > TV & Movies: Off
+            var g = new Game { Id = (string)a[0], Name = (string)a[1], Short = (string)a[1], Source = Brand.Upper, Series = "apps", Rank = rank++, Exe = "", CheckFile = "",
                 Accent = ((string)a[3]).ToLowerInvariant(), Accent2 = ((string)a[4]).ToLowerInvariant(), App = (Action)a[5], SettingsLabel = (string)a[1], Needs = "" };
             g.Icon = AppFace((string)a[2], (string)a[3], (string)a[4]); g.IconIsArt = true;
             Catalog.Games.Add(g);

@@ -1,4 +1,4 @@
-﻿// Recomp Launcher: one console-style window for PC recomps and native ports. Shows the installed and latest release
+﻿// Cove (formerly Recomp Launcher): one console-style window for PC recomps and native ports. Shows the installed and latest release
 // of each game, installs a game the first time, plays it, and updates one or all with one click. Works with a
 // keyboard, mouse or any XInput controller.
 // For testing: -Snapshot <png> writes a picture of the window and closes it (-SnapshotDelay ms); -PadScript
@@ -33,6 +33,7 @@ class Args {
                 case "restart": r.Restart = true; break;   // the launcher reopening itself
                 case "online": r.Online = next(); break;
                 case "tv": r.Tv = next(); break;
+                case "season": Season.Test = next(); break;   // test: a season for this run
                 case "style": r.Style = next(); break;   // test: a launcher style for this run   // test: open TV & Movies at a section   // test: open a game's Online play page   // test: Mouse mode for this run, without saving it
                 case "startup": r.Full = true; break;   // started with Windows: full screen on Home
                 case "opennotes": r.OpenNotes = true; break;
@@ -53,6 +54,7 @@ static class Program {
         Paths.Root = root;
         Paths.Logs = Path.Combine(root, "logs");
         Paths.Backups = Path.Combine(root, "backups");
+        if (Brand.Forward(argv)) return 0;   // the old Recomp Launcher.exe: Cove.exe takes over
         // one launcher at a time (per folder): starting it again, as a TV's Moonlight does, brings the open one to
         // the front in full screen instead
         uint h = 2166136261; foreach (char ch in root.ToLowerInvariant()) { h ^= ch; h *= 16777619; }
@@ -66,6 +68,7 @@ static class Program {
             try { using (var ev = System.Threading.EventWaitHandle.OpenExisting(InstanceKey + "-show")) ev.Set(); } catch { }
             return 0;
         }
+        if (args.Snapshot == null) Brand.MoveOver();
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
         ServicePointManager.DefaultConnectionLimit = 8;
         IconX.SetCurrentProcessExplicitAppUserModelID("RecompLauncher.App");
@@ -73,7 +76,7 @@ static class Program {
         app.DispatcherUnhandledException += (s, e) => {
             try { File.AppendAllText(Path.Combine(Paths.Logs, "launcher-errors.txt"), DateTime.Now.ToString("o") + "  " + e.Exception + Environment.NewLine); } catch { }
             if (args.Snapshot != null) { e.Handled = true; Environment.Exit(3); }
-            MessageBox.Show("Something went wrong: " + e.Exception.Message + "\n\nThe details are in logs\\launcher-errors.txt.", "Recomp Launcher", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show("Something went wrong: " + e.Exception.Message + "\n\nThe details are in logs\\launcher-errors.txt.", Brand.Name, MessageBoxButton.OK, MessageBoxImage.Error);
             e.Handled = true;
         };
         try {
@@ -101,7 +104,7 @@ static class Program {
             return 0;
         } catch (Exception e) {
             try { File.AppendAllText(Path.Combine(Paths.Logs, "launcher-errors.txt"), DateTime.Now.ToString("o") + "  " + e + Environment.NewLine); } catch { }
-            MessageBox.Show("Recomp Launcher couldn't start: " + e.Message, "Recomp Launcher", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(Brand.Name + " couldn't start: " + e.Message, Brand.Name, MessageBoxButton.OK, MessageBoxImage.Error);
             return 1;
         }
     }

@@ -138,6 +138,7 @@ class Game {
     public string Builds;      // the game's own release page when Repo is only its builder (Longshot: the Longshot Launcher builds the game; the game's version is what's checked)
     public string Online;      // "tailscale": plays online over Tailscale (the game page's Online play, Tailscale.cs)
     public bool Pre, NoSha, Console;
+    public bool Free;   // a free, open-source game: nothing of your own needed (Discover > Free games)
     public bool OwnGuide;                         // the game uses the Xbox / PS / Home button itself (the in-game menu then opens with View + Menu only)
     public string Steam;                          // a Steam game: its app id (Steam.cs)
     public string Setup;                          // the game's own setup program in its download ("DKB-Setup.exe"): Install runs it
@@ -192,7 +193,7 @@ static class Catalog {
                 SetupArg = Json.Str(d, "SetupArg"), PlayArgs = Json.Str(d, "PlayArgs"), PlayIf = Json.Str(d, "PlayIf"), Rebuild = Json.Str(d, "Rebuild"), Online = Json.Str(d, "Online"), Builds = Json.Str(d, "Builds"), BuildVersion = Json.Str(d, "BuildVersion"), Needs = Json.Str(d, "Needs") ?? "",
                 DefaultDir = Json.Str(d, "DefaultDir"), Series = Json.Str(d, "Series") ?? "nintendo",
                 SettingsLabel = Json.Str(d, "SettingsLabel"), CheckFile = Json.Str(d, "CheckFile"), Saves = Json.Str(d, "Saves"),
-                OwnGuide = Json.Bool(d, "OwnGuide"), Pre = Json.Bool(d, "Pre"), Watch = Json.Bool(d, "Watch"), PortWatch = Json.Bool(d, "PortWatch"), NoSha = Json.Bool(d, "NoSha"), Console = Json.Bool(d, "Console"),
+                OwnGuide = Json.Bool(d, "OwnGuide"), Pre = Json.Bool(d, "Pre"), Free = Json.Bool(d, "Free"), Watch = Json.Bool(d, "Watch"), PortWatch = Json.Bool(d, "PortWatch"), NoSha = Json.Bool(d, "NoSha"), Console = Json.Bool(d, "Console"),
                 Setup = Json.Str(d, "Setup"), Platform = Json.Str(d, "Platform"), Helpers = Json.Str(d, "Helpers"), Ready = Json.Str(d, "Ready"), Steam = Json.Str(d, "Steam"), Languages = Json.Strings(d, "Languages")
             };
             if (g.SettingsLabel == null) g.SettingsLabel = g.Name;

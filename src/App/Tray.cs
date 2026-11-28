@@ -105,7 +105,7 @@ partial class Shell {
         tray = new Forms.NotifyIcon();
         try { tray.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location); } catch { tray.Icon = System.Drawing.SystemIcons.Application; }
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("Open Recomp Launcher", null, (s, e) => W.Dispatcher.BeginInvoke(new Action(() => ComeBack(null))));
+        menu.Items.Add("Open " + Brand.Name, null, (s, e) => W.Dispatcher.BeginInvoke(new Action(() => ComeBack(null))));
         menu.Items.Add("Quit", null, (s, e) => W.Dispatcher.BeginInvoke(new Action(() => { tray.Visible = false; W.Close(); })));
         tray.ContextMenuStrip = menu;
         tray.DoubleClick += (s, e) => W.Dispatcher.BeginInvoke(new Action(() => ComeBack(null)));
@@ -115,7 +115,7 @@ partial class Shell {
 
     void WaitInTray(Game g) {
         EnsureTray();
-        string tip = "Recomp Launcher: back when " + g.Name + " closes";
+        string tip = Brand.Name + ": back when " + g.Name + " closes";
         tray.Text = tip.Length > 63 ? tip.Substring(0, 60) + "..." : tip;
         tray.Visible = true;
         inTray = true;

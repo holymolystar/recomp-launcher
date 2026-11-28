@@ -32,7 +32,7 @@ static class FriendsNet {
         using (var wc = new WebClient()) {
             wc.Encoding = Encoding.UTF8;
             wc.Headers[HttpRequestHeader.ContentType] = "application/json";
-            wc.Headers[HttpRequestHeader.UserAgent] = "RecompLauncher";
+            wc.Headers[HttpRequestHeader.UserAgent] = "Cove";
             if (authed) wc.Headers[HttpRequestHeader.Authorization] = "Bearer " + Settings.Get(Key("Id")) + ":" + Settings.Get(Key("Secret"));
             try { return Json.Parse(wc.UploadString(Server + path, "POST", Json.Write(body ?? new Dictionary<string, object>()))) as Dictionary<string, object>; }
             catch (WebException e) {

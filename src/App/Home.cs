@@ -401,7 +401,6 @@ partial class Shell {
         homeAllPage.Children.Add(homeAllScroll);
         homeLayer.Children.Add(homeAllPage);
     }
-    string pillIds;
     void RebuildHomePills() { EnsureDropPills(); }   // the Show and console dropdowns (Discover.cs)
     void UpdateHomeFilters() {
         if (homeFilterPills == null) return;

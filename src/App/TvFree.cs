@@ -24,7 +24,7 @@ static class TvFree {
     public static bool Loaded;
     static readonly object gate = new object();
     static string CacheDir { get { var d = Path.Combine(Paths.Root, "cache"); Directory.CreateDirectory(d); return d; } }
-    const string Agent = "RecompLauncher/2.5 (Windows desktop app)";
+    const string Agent = "Cove/2.6 (Windows desktop app)";
 
     public static string Get(string url, int timeout = 30000) {
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;

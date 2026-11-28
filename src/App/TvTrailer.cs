@@ -79,7 +79,7 @@ function onYouTubeIframeAPIReady(){
             string dir = Path.Combine(Paths.Root, @"cache\trailer");
             Directory.CreateDirectory(dir);
             File.WriteAllText(Path.Combine(dir, "t.html"), TvTrailerPage);
-            string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"RecompLauncher\trailer");
+            string data = Brand.Local("trailer");
             tvTrailer = new WebView2 { Width = 1, Height = 1, Visibility = Visibility.Hidden, DefaultBackgroundColor = System.Drawing.Color.Black };
             tvPeekLayer.Children.Add(tvTrailer);
             tvTrailer.CoreWebView2InitializationCompleted += (s, e) => {

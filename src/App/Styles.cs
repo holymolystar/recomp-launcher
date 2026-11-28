@@ -104,6 +104,7 @@ partial class Shell {
         // every style: friends online and the music on the top bar
         BuildGlowTopBar(Theme.Current.Light);
         BuildGlowMusic(Theme.Current.Light);
+        BuildSeason();   // snow, petals, fireflies, leaves (Seasons.cs)
     }
     // Home's buttons, the same in every style (a row of round buttons, Glow's tab bar; Channels has them in its Menu)
     void AddHomeActions(Panel row) {

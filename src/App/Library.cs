@@ -131,7 +131,7 @@ partial class Shell {
             string n = name;
             var t = NewToggle(n, Profiles.InCollection(n).Count + (Profiles.InCollection(n).Count == 1 ? " game" : " games"));
             SetToggle(t, Profiles.InCollection(n).Contains(colFor.Id), true);
-            t.Changed = () => { Profiles.SetInCollection(n, colFor.Id, t.On); pillIds = null; UpdateChips(); ApplyFilter(); };
+            t.Changed = () => { Profiles.SetInCollection(n, colFor.Id, t.On); UpdateChips(); ApplyFilter(); };
             colRows.Children.Add(t.Root); colStops.Add(t.Root);
         }
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 0) };
@@ -140,7 +140,7 @@ partial class Shell {
             name = (name ?? "").Trim();
             if (name.Length == 0) return;
             Profiles.SetInCollection(name, colFor.Id, true);
-            pillIds = null; UpdateChips(); ApplyFilter();
+            UpdateChips(); ApplyFilter();
             FillCollections(); colIdx = colStops.Count - 2; MarkCol();
         }, null);
         var done = MakeButton("Done", 40); done.Background = Ui.Brush(Ui.Teal); done.Foreground = Ui.Brush("#0A0E11");

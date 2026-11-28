@@ -37,6 +37,25 @@ partial class Shell {
             done(r, t.Result.Item2);
         })));
     }
+    // A game whose own setup builds it (DKB, TotK): the setup runs on its own, long after the install job ends, so
+    // look every 15 seconds (for up to 6 hours) whether it's there, and show it on Home and in its folder as soon as it is.
+    void WatchSetupDone(Game g) {
+        var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
+        var until = DateTime.Now.AddHours(6);
+        t.Tick += (s, e) => {
+            if (g.Inst != null || DateTime.Now > until) { t.Stop(); return; }
+            var inst = Engine.GetInstalled(g);
+            if (inst == null) return;
+            t.Stop();
+            g.Inst = inst;
+            if (g.Latest != null) SetLatest(g, g.Latest); else g.State = State.Current;
+            Icons.Load(g); ApplyIcon(g);
+            UpdateViews();
+            SetStep(g.Name + " is built and ready to play.", Ui.Teal);
+            MailInstalled(g);
+        };
+        t.Start();
+    }
     void SetLatest(Game g, Release r) {
         g.Latest = r;
         if (g.Inst == null) { if (!g.IsBusy) g.State = State.Missing; return; }
@@ -118,9 +137,9 @@ partial class Shell {
 
     // ---------- install ----------
     // where a game's setup download is unpacked (TotK's keeps its old name)
-    static string SetupDirOf(Game g) { return g.Id == "totk" ? TotkSetupDir : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"RecompLauncher\" + g.Id + "-setup"); }
+    static string SetupDirOf(Game g) { return g.Id == "totk" ? TotkSetupDir : Brand.Local(g.Id + "-setup"); }
     static string SetupExeOf(Game g) { return g.Setup ?? "TotK-Setup.exe"; }
-    static string TotkSetupDir { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"RecompLauncher\totk-setup"); } }
+    static string TotkSetupDir { get { return Brand.Local("totk-setup"); } }
     void StartInstall(Game g) {
         // no download known yet: look it up first (a game that isn't installed isn't checked at start)
         var c = g.Latest;
@@ -151,7 +170,7 @@ partial class Shell {
     void ContinueInstall(Game g) {
         if (g.Latest.Problem != null) { SetStep("Can't install " + g.Name + ": " + g.Latest.Problem, Ui.Red); return; }
         if (g.Id != "totk" && System.Text.RegularExpressions.Regex.IsMatch(g.Dir, @"^[A-Za-z]:\\Program Files", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) {
-            MessageBox.Show(W, "Program Files isn't writable for games. Pick another folder in Settings.", "Recomp Launcher", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(W, "Program Files isn't writable for games. Pick another folder in Settings.", Brand.Name, MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         OpenRomPicker(g);   // asks for the player's game first; its Install button starts the download
@@ -160,7 +179,7 @@ partial class Shell {
     void StartQueue(List<Game> list) {
         var busy = list.Where(Engine.IsRunning).ToList();
         if (busy.Count > 0) {
-            MessageBox.Show(W, "Close " + string.Join(" and ", busy.Select(g => g.Name)) + " before updating.", "Recomp Launcher", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(W, "Close " + string.Join(" and ", busy.Select(g => g.Name)) + " before updating.", Brand.Name, MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         // a game its own builder updates (Longshot): the builder opens on its update, nothing is downloaded here
@@ -345,6 +364,7 @@ partial class Shell {
                     if (exe != null) {
                         Log("Started the " + g.Short + " setup. Choose your game files, and " + g.Dir + " as the install folder (or change it in Settings to match).", Ui.Teal);
                         Engine.Start(exe, null, Path.GetDirectoryName(exe), false);
+                        WatchSetupDone(g);   // the setup builds the game on its own: show it once it's there
                     } else Log("The " + g.Short + " download has no " + sname + " in it.", Ui.Red);
                     break;
                 }
@@ -465,6 +485,7 @@ partial class Shell {
         string file = Engine.PlayFile(g, out args, true);
         if (g.Online == "tailscale") Tailscale.EnsureUp();   // online play: Tailscale on first (Tailscale.cs)
         if (!File.Exists(file)) { SetStep(g.Name + ": " + Path.GetFileName(file) + " isn't there. Install it again, or check its folder in Settings.", Ui.Red); return; }
+        if (!Engine.IsRunning(g) && !GameReady(g)) return;   // what it needs is there: your files, the runtime, Vulkan, room (PreCheck.cs)
         // play time watches the folder the game runs from
         string playDir = Paths.Under(file, g.Dir) ? g.Dir : Path.GetDirectoryName(file);
         bool hidden = file.EndsWith(".bat", StringComparison.OrdinalIgnoreCase) && !g.Console;

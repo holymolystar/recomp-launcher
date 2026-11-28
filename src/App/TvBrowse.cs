@@ -161,7 +161,6 @@ partial class Shell {
 
     // ---------- pictures that need the launcher's own name to be fetched (Wikipedia's), kept on disk ----------
     static readonly object tvImgGate = new object();
-    static bool TvNeedsAgent(string url) { return url.Contains("wikimedia.org") || url.Contains("wikipedia.org") || url.Contains("archive.org/") || url.Contains("tvmaze.com") || url.Contains("metahub.space"); }
     // the big film or series at the top of a page, picked when its rows are shown
     TvItem TvFeaturedFor(string page) {
         var a = tvAcc;

@@ -113,6 +113,7 @@ partial class Shell {
         saverClock.Text = DateTime.Now.ToString("HH:mm"); saverDate.Text = DateTime.Now.ToString("dddd d MMMM");
         saver.Visibility = Visibility.Visible;
         saver.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(2)));
+        StartSaverShow();   // your screenshots, when the Album has some (SaverShow.cs)
         // the lights drift slowly, each its own way
         var r = new Random();
         for (int i = 0; i < saverLights.Length; i++) {
@@ -126,6 +127,7 @@ partial class Shell {
         if (!SaverOn) return;
         lastPadInput = DateTime.Now;
         foreach (var l in saverLights) { var t = (TranslateTransform)l.RenderTransform; t.BeginAnimation(TranslateTransform.XProperty, null); t.BeginAnimation(TranslateTransform.YProperty, null); }
+        StopSaverShow();
         saver.Visibility = Visibility.Collapsed;
         if (W.IsActive) StartDrift();
     }

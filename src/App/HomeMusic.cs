@@ -29,7 +29,7 @@ partial class Shell {
         musicTimer.Start();
     }
     void TickHomeMusic() {
-        string style = MusicStyle();
+        string style = GameMusicStyle() ?? MusicStyle();   // a game's page: its own tune (GameMusic.cs)
         // the sound output changed (a TV started streaming, headphones went in): the music moves there too
         if (music != null && (DateTime.Now - outputCheckedAt).TotalSeconds > 2) {
             outputCheckedAt = DateTime.Now;
@@ -67,6 +67,7 @@ partial class Shell {
         rows.Children.Add(optMusic.Root); extraStops.Add(optMusic.Root);
         rows.Children.Add(ChoiceRow("HomeMusic", "Tune", "By theme: calm with a dark theme, bright with a light one.", 0, new[] { "theme", "calm", "bright" }, new[] { "By theme", "Calm", "Bright" }));
         rows.Children.Add(MeterRow("Music volume", musicBars, out musicVolText, PickMusicVolume));
+        rows.Children.Add(ChoiceRow("GameMusic", "Music on game pages", "A game's page plays a tune of its own, made for it by the launcher. Or your own: put a music file named after the game in the music folder next to the launcher (music\\totk.mp3).", 0, new[] { "on", "off" }, new[] { "On", "Off" }));
     }
     // a row with a volume meter: ten bars (10% to 100%) rising left to right
     FrameworkElement MeterRow(string title, List<Button> bars, out TextBlock valueText, Action<int> pick) {
@@ -120,7 +121,10 @@ partial class Shell {
 
     // the tune as a .wav in the cache folder, drawn once, in the background (it takes a moment)
     static string MusicPath(string style) { return Path.Combine(Paths.Root, "cache", "home-music-" + style + "-1.wav"); }
-    static string MusicFile(string style) { string f = MusicPath(style); return File.Exists(f) ? f : null; }
+    static string MusicFile(string style) {
+        if (style.StartsWith("game-")) { string own = OwnGameMusic(style.Substring(5)); if (own != null) return own; }   // your own music for the game
+        string f = MusicPath(style); return File.Exists(f) ? f : null;
+    }
     static volatile bool musicBuilding;
     static void BuildMusicLater(string style) {
         if (musicBuilding) return;
@@ -140,6 +144,7 @@ partial class Shell {
     const int MRate = 32000;
     static double Freq(int midi) { return 440 * Math.Pow(2, (midi - 69) / 12.0); }
     static byte[] Tune(string style) {
+        if (style.StartsWith("game-")) return MixToWav(TuneGame(style.Substring(5)));
         if (style == "channels") return MixToWav(TuneChannels());
         if (style == "cinema") return MixToWav(TuneCinema());
         bool bright = style == "bright";

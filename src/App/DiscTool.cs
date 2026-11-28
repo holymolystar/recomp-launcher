@@ -45,7 +45,7 @@ static class DiscTool {
     const string Fallback = "2609b";   // a release known to be there
     static bool Exists(string url) {
         try {
-            var r = (HttpWebRequest)WebRequest.Create(url); r.Method = "HEAD"; r.UserAgent = "Mozilla/5.0 (Recomp Launcher)"; r.Timeout = 10000;
+            var r = (HttpWebRequest)WebRequest.Create(url); r.Method = "HEAD"; r.UserAgent = "Mozilla/5.0 (Cove)"; r.Timeout = 10000;
             using (var resp = (HttpWebResponse)r.GetResponse()) return resp.StatusCode == HttpStatusCode.OK;
         } catch { return false; }
     }
@@ -68,7 +68,7 @@ static class DiscTool {
         say("Downloading Dolphin " + v + " for its DolphinTool (about 20 MB, from dolphin-emu.org)...");
         Directory.CreateDirectory(Own);
         string arc = Path.Combine(Own, "dolphin-" + v + "-x64.7z");
-        using (var wc = new WebClient()) { wc.Headers.Add("User-Agent", "Mozilla/5.0 (Recomp Launcher)"); wc.DownloadFile(Url(v), arc); }
+        using (var wc = new WebClient()) { wc.Headers.Add("User-Agent", "Mozilla/5.0 (Cove)"); wc.DownloadFile(Url(v), arc); }
         say("Unpacking DolphinTool...");
         string tar = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "tar.exe");
         var p = Process.Start(new ProcessStartInfo(tar, "-xf " + Engine.Q(arc) + " -C " + Engine.Q(Own)) { UseShellExecute = false, CreateNoWindow = true });

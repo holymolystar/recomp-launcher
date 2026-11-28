@@ -94,7 +94,7 @@ partial class Shell {
                 : "Many streams already have subtitles: pick them under Subtitles while watching. For films or series without them, the launcher can find subtitles online at OpenSubtitles (free, needs your own account):\n\n" +
                   "  1.  On your phone or PC, go to opensubtitles.com and make a free account (Sign up).\n" +
                   "  2.  Once signed in, open your profile menu → API consumers (opensubtitles.com/consumers).\n" +
-                  "  3.  Pick \"New consumer\", give it any name (for example Recomp Launcher), and save.\n" +
+                  "  3.  Pick \"New consumer\", give it any name (for example Cove), and save.\n" +
                   "  4.  Copy the API key it shows, then pick \"Set up\" below and type the key, your username and your password.\n\n" +
                   "While watching: Subtitles → Find online. The free account gets a number of downloads a day.";
             if (!has) rows.Add(new ListRow { Glyph = "", C1 = "#2f8fe0", C2 = "#2f8fe0", Title = "Set up OpenSubtitles", Text = "Your API key, username and password",

@@ -190,7 +190,7 @@ partial class Shell {
 
     const string RemotePage = @"<!doctype html><html lang='en'><head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>
-<meta name='theme-color' content='#0d1317'><title>Recomp Launcher</title>
+<meta name='theme-color' content='#0d1317'><title>Cove</title>
 <style>
 :root{--bg:#0d1317;--card:#161f25;--line:#26333c;--ink:#eef3f6;--muted:#8a9aa5;--teal:#2fc4b2;--red:#e8453c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -215,9 +215,9 @@ input{width:100%;font:inherit;padding:11px 14px;border-radius:14px;border:1px so
 .crow button{padding:9px 13px}.song{flex:1;min-width:0}.song b,.song span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song span{color:var(--muted);font-size:12.5px}
 .pin{max-width:320px;margin:60px auto;text-align:center}.pin input{text-align:center;font-size:26px;letter-spacing:.3em}
 </style></head><body>
-<div id='pinbox' class='pin' style='display:none'><h1>RECOMP LAUNCHER</h1><p>Type the PIN shown on the PC in Settings &gt; Phone remote.</p>
+<div id='pinbox' class='pin' style='display:none'><h1>COVE</h1><p>Type the PIN shown on the PC in Settings &gt; Phone remote.</p>
 <input id='pin' inputmode='numeric' maxlength='6' autocomplete='off'><button class='go' onclick='savePin()'>Connect</button><p class='msg' id='pinmsg'></p></div>
-<div id='app' style='display:none'><h1>RECOMP LAUNCHER</h1><div id='now'></div><div id='ctl'></div><div class='msg' id='msg'></div>
+<div id='app' style='display:none'><h1>COVE</h1><div id='now'></div><div id='ctl'></div><div class='msg' id='msg'></div>
 <input id='q' placeholder='Search your games' oninput='draw()'><div class='grid' id='grid'></div><h1 style='margin-top:22px'>ALBUM</h1><div class='grid' id='album'></div></div>
 <div class='sheet' id='sheet' onclick='if(event.target===this)hide()'><div><img id='simg'><b id='sname'></b>
 <div class='row'><button onclick='hide()'>Cancel</button><button class='go' onclick='start()'>Start on the PC</button></div></div></div>

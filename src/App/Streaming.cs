@@ -21,7 +21,7 @@ static class Sunshine {
     public static bool Installed { get { return File.Exists(Exe); } }
     public static bool Running { get { try { return Process.GetProcessesByName("sunshine").Length > 0; } catch { return false; } } }
     public static bool SignedIn { get { return Settings.Get("SunshineUser").Length > 0; } }
-    public const string AppName = "Recomp Launcher";
+    public const string AppName = Brand.Name, OldAppName = "Recomp Launcher";
     // the controller driver Sunshine needs (ViGEmBus): without it the TV's controller does nothing on this PC
     public static bool PadDriver { get { try { using (var k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\ViGEmBus")) return k != null; } catch { return false; } } }
 
@@ -31,7 +31,7 @@ static class Sunshine {
     public class Download { public string Url, Name, Sha, Signer; public long Size; }
     public static Download LatestSunshine() {
         using (var wc = new WebClient()) {
-            wc.Headers.Add("User-Agent", "RecompLauncher");
+            wc.Headers.Add("User-Agent", "Cove");
             var list = Json.Parse(wc.DownloadString("https://api.github.com/repos/SunshineStream/Sunshine/releases?per_page=10")) as System.Collections.IEnumerable;
             foreach (var r in list.OfType<Dictionary<string, object>>()) {
                 if (Json.Bool(r, "prerelease") || Json.Bool(r, "draft")) continue;
@@ -53,7 +53,7 @@ static class Sunshine {
         string dir = Path.Combine(Path.GetTempPath(), "RecompLauncher-setup-" + Guid.NewGuid().ToString("N").Substring(0, 8));
         Directory.CreateDirectory(dir);
         file = Path.Combine(dir, d.Name);
-        using (var wc = new WebClient()) { wc.Headers.Add("User-Agent", "RecompLauncher"); wc.DownloadFile(d.Url, file); }
+        using (var wc = new WebClient()) { wc.Headers.Add("User-Agent", "Cove"); wc.DownloadFile(d.Url, file); }
         if (!string.IsNullOrEmpty(d.Sha)) {
             string got;
             using (var s = File.OpenRead(file)) got = BitConverter.ToString(System.Security.Cryptography.SHA256.Create().ComputeHash(s)).Replace("-", "").ToLowerInvariant();
@@ -82,7 +82,7 @@ static class Sunshine {
     // Sunshine's own API, on this PC only (its certificate is its own, so it's trusted for localhost and nothing else)
     static object Call(string method, string path, object body) {
         var req = (HttpWebRequest)WebRequest.Create(Page + path);
-        req.Method = method; req.Timeout = 6000; req.UserAgent = "RecompLauncher";
+        req.Method = method; req.Timeout = 6000; req.UserAgent = "Cove";
         req.ServerCertificateValidationCallback = (s, cert, chain, err) => req.RequestUri.IsLoopback;
         string auth = Convert.ToBase64String(Encoding.UTF8.GetBytes(Settings.Get("SunshineUser") + ":" + Settings.Get("SunshinePass")));
         req.Headers[HttpRequestHeader.Authorization] = "Basic " + auth;
@@ -120,11 +120,18 @@ static class Sunshine {
         return d != null && (Json.Bool(d, "status") || Json.Str(d, "status") == "true");
     }
     // the launcher as one of Sunshine's apps: it opens full screen on Home, and Sunshine waits while it runs
-    public static void AddLauncher() {
-        string exe = Path.Combine(Paths.Root, "Recomp Launcher.exe"), logo = Path.Combine(Paths.Root, "logo.png");
+    public static void AddLauncher() { AddLauncher(-1); }
+    // the app from before the new name: renamed in its place, pointing at Cove.exe
+    public static bool RenameOld(List<string> apps) {
+        int i = apps.IndexOf(OldAppName);
+        if (i < 0 || apps.Contains(AppName)) return false;
+        AddLauncher(i); return true;
+    }
+    static void AddLauncher(int index) {
+        string exe = Brand.ExePath, logo = Path.Combine(Paths.Root, "logo.png");
         Call("POST", "/api/apps", new Dictionary<string, object> {
             { "name", AppName }, { "output", "" }, { "cmd", "\"" + exe + "\" -Full -Startup" }, { "working-dir", Paths.Root },
-            { "index", -1 }, { "exclude-global-prep-cmd", false }, { "elevated", false }, { "auto-detach", true }, { "wait-all", true }, { "exit-timeout", 5 },
+            { "index", index }, { "exclude-global-prep-cmd", false }, { "elevated", false }, { "auto-detach", true }, { "wait-all", true }, { "exit-timeout", 5 },
             { "prep-cmd", new List<object>() }, { "detached", new List<object>() }, { "image-path", File.Exists(logo) ? logo : "" } });
     }
 }
@@ -177,7 +184,7 @@ partial class Shell {
         if (!Sunshine.Installed || !Sunshine.Running || !Sunshine.SignedIn) { FillStreaming(); return; }
         ThreadPool.QueueUserWorkItem(_ => {
             List<string> apps = null, paired = null; string err = null;
-            try { apps = Sunshine.Apps(); paired = Sunshine.Paired(); } catch (Exception e) { err = Sunshine.Why(e); }
+            try { apps = Sunshine.Apps(); if (Sunshine.RenameOld(apps)) apps = Sunshine.Apps(); paired = Sunshine.Paired(); } catch (Exception e) { err = Sunshine.Why(e); }
             W.Dispatcher.BeginInvoke(new Action(() => {
                 streamApps = apps; streamPaired = paired; if (err != null) streamNote = err;
                 if (ListPageOpen && lpOpen == streamPage) FillStreaming();
@@ -205,9 +212,9 @@ partial class Shell {
                 Do = SignInSunshine });
             if (signed && run) {
                 bool listed = streamApps != null && streamApps.Contains(Sunshine.AppName);
-                rows.Add(new ListRow { Glyph = "", C1 = "#e8453c", C2 = "#f2a33a", Title = listed ? "Recomp Launcher is on your TV's list" : "Put Recomp Launcher on your TV's list",
-                    Text = listed ? "In Moonlight, pick this PC, then Recomp Launcher: it opens full screen on Home." : streamApps == null ? "Checking..." : "A adds it: in Moonlight it opens the launcher full screen on Home.",
-                    Do = listed || streamApps == null ? null : (Action)(() => StreamAction(Sunshine.AddLauncher, "Recomp Launcher is on your TV's list now.")) });
+                rows.Add(new ListRow { Glyph = "", C1 = "#e8453c", C2 = "#f2a33a", Title = listed ? Brand.Name + " is on your TV's list" : "Put " + Brand.Name + " on your TV's list",
+                    Text = listed ? "In Moonlight, pick this PC, then " + Brand.Name + ": it opens full screen on Home." : streamApps == null ? "Checking..." : "A adds it: in Moonlight it opens the launcher full screen on Home.",
+                    Do = listed || streamApps == null ? null : (Action)(() => StreamAction(Sunshine.AddLauncher, Brand.Name + " is on your TV's list now.")) });
                 var paired = streamPaired ?? new List<string>();
                 rows.Add(new ListRow { Glyph = "", C1 = "#5b6670", C2 = "#8a959e", Title = paired.Count == 0 ? "No TV paired yet" : paired.Count + (paired.Count == 1 ? " device paired" : " devices paired"),
                     Text = paired.Count == 0 ? "X (Pair a TV): Moonlight shows a 4-digit PIN when you pick this PC; type it here." : string.Join(", ", paired.ToArray()) });

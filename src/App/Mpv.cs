@@ -195,7 +195,7 @@ static class Mpv {
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
         say("Getting the video player (mpv, about 30 MB, once)...");
         string api;
-        using (var wc = new WebClient()) { wc.Headers.Add("User-Agent", "RecompLauncher"); api = wc.DownloadString("https://api.github.com/repos/shinchiro/mpv-winbuild-cmake/releases/latest"); }
+        using (var wc = new WebClient()) { wc.Headers.Add("User-Agent", "Cove"); api = wc.DownloadString("https://api.github.com/repos/shinchiro/mpv-winbuild-cmake/releases/latest"); }
         var rel = Json.Parse(api) as Dictionary<string, object>;
         var asset = ((System.Collections.IEnumerable)rel["assets"]).Cast<Dictionary<string, object>>()
             .FirstOrDefault(a => Regex.IsMatch(Json.Str(a, "name") ?? "", @"^mpv-dev-x86_64-\d{8}-git-[0-9a-f]+\.7z$"));
@@ -203,7 +203,7 @@ static class Mpv {
         var sha = Regex.Match(Json.Str(asset, "digest") ?? "", "^sha256:([0-9a-f]{64})$");
         Directory.CreateDirectory(Dir);
         string arc = Path.Combine(Dir, "mpv-dev.7z");
-        using (var wc = new WebClient()) { wc.Headers.Add("User-Agent", "RecompLauncher"); wc.DownloadFile(Json.Str(asset, "browser_download_url"), arc); }
+        using (var wc = new WebClient()) { wc.Headers.Add("User-Agent", "Cove"); wc.DownloadFile(Json.Str(asset, "browser_download_url"), arc); }
         if (sha.Success) {
             string got; using (var s = File.OpenRead(arc)) got = BitConverter.ToString(SHA256.Create().ComputeHash(s)).Replace("-", "").ToLowerInvariant();
             if (got != sha.Groups[1].Value) { File.Delete(arc); throw new Exception("the download didn't match its checksum"); }

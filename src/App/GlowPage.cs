@@ -20,7 +20,7 @@ partial class Shell {
     // the short names on the tiles (the page's own texts are longer)
     static readonly Dictionary<int, string> GpShort = new Dictionary<int, string> {
         { 3, "Folder" }, { 4, "Backups" }, { 5, "Uninstall" }, { 6, "Favourite" }, { 7, "Collections" }, { 8, "Language" }, { 9, "Hide" },
-        { 10, "Achievements" }, { 11, "Game menu" }, { 12, "Test versions" }, { 13, "Online play" }, { 14, "Pixel art" } };
+        { 10, "Achievements" }, { 11, "Game menu" }, { 12, "Test versions" }, { 13, "Online play" }, { 14, "Pixel art" }, { 15, "Versions" } };
 
     void GlowGamePage(StackPanel right) {
         bool light = Theme.Current.Light;

@@ -217,21 +217,9 @@ partial class Shell {
         if (changed && !crConfirm) { crConfirm = true; crMsg.Text = "Your changes aren't saved. Press B (or Cancel) again to leave anyway."; Sound.Play(Sfx.Bump); return; }
         CloseCreator(false);
     }
-    void StartCrIdle() {
-        return;   // the 3D character breathes and sways by itself
-        var tg = (TransformGroup)crView.RenderTransform;
-        var breathe = new DoubleAnimation(1, 1.012, TimeSpan.FromSeconds(1.6)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut } };
-        ((ScaleTransform)tg.Children[0]).BeginAnimation(ScaleTransform.ScaleYProperty, breathe);
-        var sway = new DoubleAnimation(-0.8, 0.8, TimeSpan.FromSeconds(2.6)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut } };
-        ((RotateTransform)tg.Children[2]).BeginAnimation(RotateTransform.AngleProperty, sway);
-    }
+    void StartCrIdle() { }   // the 3D character breathes and sways by itself
     // a little hop when something changes
-    void CrPop() {
-        crView.Hop(); return;
-        var st = (ScaleTransform)((TransformGroup)crView.RenderTransform).Children[1];
-        var a = new DoubleAnimation(1.035, 1, TimeSpan.FromMilliseconds(260)) { EasingFunction = new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.6 } };
-        st.BeginAnimation(ScaleTransform.ScaleXProperty, a); st.BeginAnimation(ScaleTransform.ScaleYProperty, a);
-    }
+    void CrPop() { crView.Hop(); }
     Rect CrCamera() {
         var t = AvatarSpec.Tabs[crTab];
         if (!t.Zoom) return new Rect(-40, 40, 480, 560);

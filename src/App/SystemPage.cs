@@ -43,7 +43,7 @@ partial class Shell {
         rows.Add(R("", "#e8453c", "Date and time", DateTime.Now.ToString("dddd d MMMM, HH:mm"), "", () => OpenWindowsSettings("dateandtime")));
         rows.Add(R("", "#5fae3a", "Power and sleep", "When the screen turns off and the PC sleeps", "", () => OpenWindowsSettings("powersleep")));
         rows.Add(R("", "#2f8fe0", "Windows Update", "Updates for Windows itself", "", () => OpenWindowsSettings("windowsupdate")));
-        rows.Add(R("", "#3fb8a0", "System update", "Recomp Launcher " + LauncherVersion.Current + (LauncherNewer ? ": " + launcherLatest.Tag + " is out" : ""), LauncherNewer ? "New" : "",
+        rows.Add(R("", "#3fb8a0", "System update", Brand.Name + " " + LauncherVersion.Current + (LauncherNewer ? ": " + launcherLatest.Tag + " is out" : ""), LauncherNewer ? "New" : "",
             () => { CloseListPage(); if (LauncherNewer) UpdateLauncher(); else { CheckLauncher(true); SetStep("Checking for a newer launcher...", Ui.Teal); } }));
         rows.Add(R("", "#7d8a93", "Launcher settings", "Theme, Home, sound, controller and more", "", () => { CloseListPage(); if (!running) OpenSettings(); }));
         sysPage.Sub.Text = Environment.MachineName + "  •  " + WindowsName() + "  •  " + DateTime.Now.ToString("HH:mm");
@@ -217,14 +217,14 @@ partial class Shell {
             string notes = null;
             try {
                 using (var wc = new System.Net.WebClient()) {
-                    wc.Headers.Add("User-Agent", "RecompLauncher"); wc.Encoding = Encoding.UTF8;
+                    wc.Headers.Add("User-Agent", "Cove"); wc.Encoding = Encoding.UTF8;
                     var d = Json.Parse(wc.DownloadString("https://api.github.com/repos/" + LauncherVersion.Repo + "/releases/tags/v" + LauncherVersion.Current)) as Dictionary<string, object>;
                     notes = d != null ? Json.Str(d, "body") : null;
                 }
             } catch { }
             W.Dispatcher.BeginInvoke(new Action(() => {
                 var lines = (notes ?? "").Replace("\r", "").Split('\n').Select(l => Regex.Replace(l, @"^[\s#*\-]+|[*_`]", "").Trim()).Where(l => l.Length > 0).Take(14).ToList();
-                MailBox.Add("system:" + LauncherVersion.Current, "system", "Recomp Launcher " + LauncherVersion.Current, lines.Count > 0 ? lines[0] : "The launcher was updated.", null);
+                MailBox.Add("system:" + LauncherVersion.Current, "system", Brand.Name + " " + LauncherVersion.Current, lines.Count > 0 ? lines[0] : "The launcher was updated.", null);
                 if (whatsNewPage == null) whatsNewPage = MakeListPage("Wn", "SYSTEM UPDATE", "Updated to " + LauncherVersion.Current, 760, null);
                 whatsNewPage.Fill = () => {
                     whatsNewPage.Sub.Text = "From " + seen + ". Your settings, profiles, saves and play time are all here.";
@@ -236,7 +236,7 @@ partial class Shell {
     }
 
     // ---------- start with Windows, as the PC's console ----------
-    const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", RunName = "Recomp Launcher";
+    const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", RunName = Brand.Name;
     static bool StartsWithWindows() {
         try { using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RunKey)) { if (k != null && k.GetValue(RunName) != null) return true; } } catch { }
         return File.Exists(StartupLink);
@@ -246,7 +246,7 @@ partial class Shell {
     static void SetStartsWithWindows(bool on) {
         try {
             using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey)) {
-                if (on) k.SetValue(RunName, "\"" + Path.Combine(Paths.Root, "Recomp Launcher.exe") + "\" -Full -Startup");
+                if (on) k.SetValue(RunName, "\"" + Brand.ExePath + "\" -Full -Startup");
                 else if (k.GetValue(RunName) != null) k.DeleteValue(RunName);
             }
             if (File.Exists(StartupLink)) File.Delete(StartupLink);

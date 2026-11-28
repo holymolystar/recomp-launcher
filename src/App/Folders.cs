@@ -48,14 +48,14 @@ partial class Shell {
     void AddFolders() {
         if (Games.Exists(x => x.Id == "folder-back")) return;
         Catalog.SeriesRank["folders"] = 98;   // after the games, before the launcher's pages
-        var back = new Game { Id = "folder-back", Name = "Back", Short = "Back", Source = "RECOMP LAUNCHER", Series = "folders", Rank = 4000, Exe = "", CheckFile = "",
+        var back = new Game { Id = "folder-back", Name = "Back", Short = "Back", Source = Brand.Upper, Series = "folders", Rank = 4000, Exe = "", CheckFile = "",
             Accent = "#5b6670", Accent2 = "#8a959e", SettingsLabel = "Back", Needs = "", App = CloseConsoleFolder };
         back.Icon = AppFace("", "#5b6670", "#8a959e"); back.IconIsArt = true;
         Catalog.Games.Add(back);
         int r = 4001;
         foreach (var p in PlatformOrder) {
             string pp = p; var c = PlatformColours(p);
-            var g = new Game { Id = "folder:" + p, Name = p, Short = p, Source = "RECOMP LAUNCHER", Series = "folders", Rank = r++, Exe = "", CheckFile = "",
+            var g = new Game { Id = "folder:" + p, Name = p, Short = p, Source = Brand.Upper, Series = "folders", Rank = r++, Exe = "", CheckFile = "",
                 Accent = c[0], Accent2 = c[1], SettingsLabel = p + " folder", Needs = "", App = () => OpenConsoleFolder(pp) };
             g.Icon = FolderFace(p, new List<Game>()); g.IconIsArt = true;
             Catalog.Games.Add(g);

@@ -18,7 +18,7 @@ using System.Windows.Media;
 namespace RecompLauncher {
 
 static class LauncherVersion {
-    public const string Current = "2.5.0";
+    public const string Current = "2.6.0";
     public const string Repo = "holymolystar/recomp-launcher";
 }
 
@@ -33,7 +33,7 @@ partial class Shell {
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
-        text.Children.Add(new TextBlock { Text = "Recomp Launcher " + LauncherVersion.Current, FontSize = 13, FontFamily = Ui.Semi });
+        text.Children.Add(new TextBlock { Text = Brand.Name + " " + LauncherVersion.Current, FontSize = 13, FontFamily = Ui.Semi });
         luStatus = new TextBlock { FontSize = 11.5, Foreground = Ui.Brush(Ui.Muted), TextWrapping = TextWrapping.Wrap };
         text.Children.Add(luStatus);
         var bar = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
@@ -67,7 +67,7 @@ partial class Shell {
         // Home: a pill by the clock while a newer launcher is out
         if (luPill == null && homeUpdatesPill != null) {
             luPill = new Border { CornerRadius = new CornerRadius(12), Padding = new Thickness(11, 3, 11, 4), Background = Ui.Brush(Ui.Teal), Margin = new Thickness(0, 0, 10, 0), Cursor = Cursors.Hand,
-                VerticalAlignment = VerticalAlignment.Center, ToolTip = "A newer Recomp Launcher is out", Visibility = Visibility.Collapsed,
+                VerticalAlignment = VerticalAlignment.Center, ToolTip = "A newer " + Brand.Name + " is out", Visibility = Visibility.Collapsed,
                 Child = new TextBlock { Text = "New launcher", FontSize = 12.5, FontFamily = Ui.Semi, Foreground = Ui.Brush("#0A0E11") } };
             luPill.MouseLeftButtonUp += (s, e) => OpenSettings("General");
             ((Panel)homeUpdatesPill.Parent).Children.Insert(0, luPill);
@@ -86,14 +86,14 @@ partial class Shell {
             try {
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 using (var wc = new WebClient()) {
-                    wc.Headers[HttpRequestHeader.UserAgent] = "RecompLauncher/" + LauncherVersion.Current;
+                    wc.Headers[HttpRequestHeader.UserAgent] = "Cove/" + LauncherVersion.Current;
                     wc.Headers[HttpRequestHeader.Accept] = "application/vnd.github+json";
                     string tok = Settings.Get("GitHubToken");
                     if (!string.IsNullOrEmpty(tok)) wc.Headers[HttpRequestHeader.Authorization] = "Bearer " + tok;
                     var d = Json.Parse(wc.DownloadString("https://api.github.com/repos/" + LauncherVersion.Repo + "/releases/latest")) as System.Collections.Generic.Dictionary<string, object>;
                     var r = new Release { Tag = Json.Str(d, "tag_name"), Notes = Json.Str(d, "body"), Date = Json.Str(d, "published_at"), Url = Json.Str(d, "html_url") };
                     var assets = d != null && d.ContainsKey("assets") ? ((System.Collections.IEnumerable)d["assets"]).OfType<System.Collections.Generic.Dictionary<string, object>>() : Enumerable.Empty<System.Collections.Generic.Dictionary<string, object>>();
-                    var setup = assets.FirstOrDefault(a => Regex.IsMatch(Json.Str(a, "name") ?? "", @"^RecompLauncher-Setup-.*\.exe$", RegexOptions.IgnoreCase));
+                    var setup = assets.FirstOrDefault(a => Regex.IsMatch(Json.Str(a, "name") ?? "", @"^(Cove|RecompLauncher)-Setup-.*\.exe$", RegexOptions.IgnoreCase));
                     if (setup != null) { r.Sha = Json.Str(setup, "browser_download_url"); r.Size = Json.Num(setup, "size"); }
                     return r;
                 }
@@ -102,7 +102,7 @@ partial class Shell {
             launcherChecking = false;
             if (t.Result != null) launcherLatest = t.Result;
             ShowLauncherUpdate();
-            if (LauncherNewer) { Log("Recomp Launcher " + launcherLatest.Tag + " is out (this is " + LauncherVersion.Current + ").", Ui.Gold); Notify("A new Recomp Launcher is out", launcherLatest.Tag + ": open the launcher to update."); }
+            if (LauncherNewer) { Log(Brand.Name + " " + launcherLatest.Tag + " is out (this is " + LauncherVersion.Current + ").", Ui.Gold); Notify("A new " + Brand.Name + " is out", launcherLatest.Tag + ": open the launcher to update."); }
             else if (loud && t.Result == null) luStatus.Text = "Couldn't reach GitHub to check.";
         })));
     }
@@ -111,17 +111,17 @@ partial class Shell {
         if (!LauncherNewer) return;
         if (!InstalledCopy || launcherLatest.Sha == null) { try { Process.Start(launcherLatest.Url ?? "https://github.com/" + LauncherVersion.Repo + "/releases"); } catch { } return; }
         if (running) { luStatus.Text = "Wait for the game updates running now to finish first."; return; }
-        string file = Path.Combine(Path.GetTempPath(), "RecompLauncher-Setup-" + launcherLatest.Tag.TrimStart('v') + ".exe");
+        string file = Path.Combine(Path.GetTempPath(), "Cove-Setup-" + launcherLatest.Tag.TrimStart('v') + ".exe");
         luUpdate.IsEnabled = false; luStatus.Text = "Downloading " + launcherLatest.Tag + "...";
         var wc = new WebClient();
-        wc.Headers[HttpRequestHeader.UserAgent] = "RecompLauncher/" + LauncherVersion.Current;
+        wc.Headers[HttpRequestHeader.UserAgent] = "Cove/" + LauncherVersion.Current;
         wc.DownloadProgressChanged += (s, e) => luStatus.Text = "Downloading " + launcherLatest.Tag + "... " + e.ProgressPercentage + "%";
         wc.DownloadFileCompleted += (s, e) => {
             wc.Dispose();
             if (e.Error != null || !File.Exists(file) || (launcherLatest.Size > 0 && new FileInfo(file).Length != (long)launcherLatest.Size)) {
                 luUpdate.IsEnabled = true; luStatus.Text = "The download didn't finish: try again."; return;
             }
-            string exe = Path.Combine(Paths.Root, "Recomp Launcher.exe");
+            string exe = Brand.ExePath;
             string script = "Start-Sleep -Seconds 2; Start-Process -Wait -FilePath '" + file.Replace("'", "''") + "' -ArgumentList '/SILENT','/SUPPRESSMSGBOXES','/NORESTART','/CLOSEAPPLICATIONS'; Start-Process -FilePath '" + exe.Replace("'", "''") + "'";
             var psi = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"), "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command \"" + script.Replace("\"", "\\\"") + "\"") {
                 UseShellExecute = false, CreateNoWindow = true };

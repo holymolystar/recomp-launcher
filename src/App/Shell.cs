@@ -573,6 +573,7 @@ partial class Shell {
             case "installed": return g.Inst != null;
             case "updates": return g.State == State.Update || g.State == State.Updating;
             case "new": return g.Inst == null;
+            case "free": return g.Free;   // free, open-source games: nothing of your own needed
             case "fav": return Profiles.IsFav(g.Id);
             case "store:recomp": case "store:steam": case "store:epic": case "store:gog": return StoreOf(g) == f.Substring(6);
             default: return f.StartsWith("col:") ? Profiles.InCollection(f.Substring(4)).Contains(g.Id) : true;
@@ -589,7 +590,7 @@ partial class Shell {
     // the profile changed: its favourites, collections and play time
     void RefreshForProfile() {
         foreach (var g in Games) UpdateHomeTile(g);
-        pillIds = null; UpdateChips();
+        UpdateChips();
         ApplySort(true); ApplyFilter();
         if (view == View.Home) MarkHome(null, sel);
         UpdateViews();
@@ -782,7 +783,7 @@ partial class Shell {
     readonly Dictionary<string, Border> filterChips = new Dictionary<string, Border>();
     readonly Dictionary<View, Border> viewButtons = new Dictionary<View, Border>();
     Border sortChip; TextBlock sortText;
-    static readonly string[][] FilterDefs = { new[] { "all", "All" }, new[] { "installed", "Installed" }, new[] { "updates", "Updates" }, new[] { "new", "Not installed" } };
+    static readonly string[][] FilterDefs = { new[] { "all", "All" }, new[] { "installed", "Installed" }, new[] { "updates", "Updates" }, new[] { "new", "Not installed" }, new[] { "free", "Free games" } };
     Border Chip(UIElement child, double padL) {
         return new Border { CornerRadius = new CornerRadius(15), Height = 30, Cursor = Cursors.Hand, Padding = new Thickness(padL, 0, 14, 0),
             Margin = new Thickness(0, 0, 6, 0), BorderThickness = new Thickness(1), Background = Ui.Brush("#3D0E1418"), BorderBrush = Ui.Brush("#33FFFFFF"), Child = child };
@@ -976,7 +977,7 @@ partial class Shell {
         W.PreviewKeyDown += OnKey;
         W.Closing += (s, e) => {
             if (running && args.Snapshot == null) {
-                var r = MessageBox.Show(W, "An update is still running. Closing this window won't stop the current game's update, but any game after it in the queue won't be updated.\n\nClose anyway?", "Recomp Launcher", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                var r = MessageBox.Show(W, "An update is still running. Closing this window won't stop the current game's update, but any game after it in the queue won't be updated.\n\nClose anyway?", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Warning);
                 if (r != MessageBoxResult.Yes) { e.Cancel = true; return; }
             }
             if (args.Snapshot == null && sel != null) {
@@ -992,8 +993,8 @@ partial class Shell {
         W.SourceInitialized += (s, e) => {
             var hwnd = new WindowInteropHelper(W).Handle;
             try {
-                string exe = Path.Combine(Paths.Root, "Recomp Launcher.exe");
-                WindowAppId.Set(hwnd, "RecompLauncher.App", "\"" + exe + "\"", "Recomp Launcher", exe + ",0");
+                string exe = Brand.ExePath;
+                WindowAppId.Set(hwnd, "RecompLauncher.App", "\"" + exe + "\"", Brand.Name, exe + ",0");
             } catch { }
             IconX.WindowCorners(hwnd, true);
         };
@@ -1019,7 +1020,7 @@ partial class Shell {
         }
     }
     bool AnyDialog() {
-        return ListPageOpen || TvOpen || OskOpen || ColOpen || FriendsOpen || AchievementsOpen || BrowserCardOpen || BtOpen || PowerOpen || PlazaOpen || ControllersOpen || BoardOpen || AlbumOpen || NewsOpen || CreatorOpen || PixelOpen || FlipOpen || PlayersOpen || ProfileOpen || N<Grid>("SettingsLayer").Visibility == Visibility.Visible || N<Grid>("RomLayer").Visibility == Visibility.Visible ||
+        return ListPageOpen || TvOpen || OskOpen || ColOpen || AchievementsOpen || BrowserCardOpen || BtOpen || PowerOpen || PlazaOpen || ControllersOpen || BoardOpen || AlbumOpen || NewsOpen || CreatorOpen || PixelOpen || FlipOpen || PlayersOpen || ProfileOpen || N<Grid>("SettingsLayer").Visibility == Visibility.Visible || N<Grid>("RomLayer").Visibility == Visibility.Visible ||
                N<Grid>("UninstLayer").Visibility == Visibility.Visible;
     }
     void OnKey(object s, KeyEventArgs e) {
@@ -1066,7 +1067,6 @@ partial class Shell {
         }
         if (BrowserCardOpen) { int bb = k == Key.Left ? Pad.Left : k == Key.Right ? Pad.Right : k == Key.Enter || k == Key.Space ? Pad.A : k == Key.Escape || k == Key.Back ? Pad.B : 0; if (bb != 0) { BrowserCardPad(bb); e.Handled = true; } return; }
         if (AchievementsOpen) { int ab = k == Key.Up ? Pad.Up : k == Key.Down ? Pad.Down : k == Key.Escape || k == Key.Enter || k == Key.Back ? Pad.B : 0; if (ab != 0) { AchievementsPad(ab); e.Handled = true; } return; }
-        if (FriendsOpen) { if (k == Key.Escape || k == Key.Enter || k == Key.Back) { CloseFriends(); e.Handled = true; } return; }
         if (ColOpen) {
             if (k == Key.Escape) { CloseCollections(); e.Handled = true; return; }
             int cb = k == Key.Up ? Pad.Up : k == Key.Down ? Pad.Down : k == Key.Left ? Pad.Left : k == Key.Right ? Pad.Right : k == Key.Enter || k == Key.Space ? Pad.A : 0;

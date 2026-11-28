@@ -52,7 +52,7 @@ partial class Shell {
     void BuildOverlay() {
         if (ov != null) return;
         ov = new Window { WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent, Topmost = true, ShowInTaskbar = false,
-            ResizeMode = ResizeMode.NoResize, Title = "Recomp Launcher", ShowActivated = true, FontFamily = W.FontFamily, Foreground = Ui.Brush(Ui.Text) };
+            ResizeMode = ResizeMode.NoResize, Title = Brand.Name, ShowActivated = true, FontFamily = W.FontFamily, Foreground = Ui.Brush(Ui.Text) };
         var root = ovRoot = new Grid { Background = new SolidColorBrush(Color.FromArgb(0x8C, 0, 0, 0)) };
         root.MouseLeftButtonUp += (s, e) => { if (e.OriginalSource == root) ResumeGame(); };
 
@@ -62,7 +62,7 @@ partial class Shell {
         var dock = new DockPanel();
         // top: the launcher's name and the clock
         var top = new Grid { Margin = new Thickness(0, 0, 0, 34) };
-        top.Children.Add(new TextBlock { Text = "RECOMP LAUNCHER", FontSize = 10.5, FontWeight = FontWeights.Bold, Foreground = Ui.Brush(Ui.Teal), VerticalAlignment = VerticalAlignment.Center });
+        top.Children.Add(new TextBlock { Text = Brand.Upper, FontSize = 10.5, FontWeight = FontWeights.Bold, Foreground = Ui.Brush(Ui.Teal), VerticalAlignment = VerticalAlignment.Center });
         ovClock = new TextBlock { FontSize = 16, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
         top.Children.Add(ovClock);
         DockPanel.SetDock(top, Dock.Top); dock.Children.Add(top);
