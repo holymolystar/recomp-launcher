@@ -1,4 +1,6 @@
-# Recomp Launcher
+# Cove
+
+*Formerly Recomp Launcher.*
 
 One console-style home for PC recomps, decomps and native ports, and for your Steam, Epic Games and GOG games.
 It shows the installed and latest release of each game, installs a game the first time from your own game files,
@@ -6,7 +8,7 @@ plays it, and updates one or all of them. Made for a controller, and it works ju
 
 ![Home in the Glow style](docs/screenshots/home-glow.png)
 
-**Download:** `RecompLauncher-Setup-<version>.exe` from [Releases](../../releases). The launcher updates itself after that.
+**Download:** `Cove-Setup-<version>.exe` from [Releases](../../releases). The launcher updates itself after that.
 
 You need your own game files (dumps of games you own). The launcher doesn't come with any games and doesn't help
 you get them.
@@ -95,7 +97,7 @@ archive, subtitles and profiles. **Recomp TV** in `samsung-tv\` is the same for 
 
 ## Install
 
-- Installs for your user only (`%LOCALAPPDATA%\Programs\Recomp Launcher`), so no admin rights are needed.
+- Installs for your user only (`%LOCALAPPDATA%\Programs\Cove`; an update keeps the old Recomp Launcher folder), so no admin rights are needed.
 - Works on a clean Windows 10 or 11 PC: .NET Framework 4.8 and WPF are part of Windows.
 - Offers to install the Microsoft Visual C++ runtime if it's missing (most games need it; that step asks for admin).
 - Uninstall from Windows Settings > Apps. Your settings, play time, save backups and dumps are kept for a reinstall.
@@ -103,22 +105,22 @@ archive, subtitles and profiles. **Recomp TV** in `samsung-tv\` is the same for 
 ## Build
 
 ```powershell
-src\build.ps1                                   # Recomp Launcher.exe (the C# compiler built into Windows) and its icon
-installer\build-installer.ps1 -Version 2.5.0    # installer\Output\RecompLauncher-Setup-2.5.0.exe (needs Inno Setup 6)
+src\build.ps1                                   # Cove.exe (the C# compiler built into Windows) and its icon
+installer\build-installer.ps1 -Version 2.5.0    # installer\Output\Cove-Setup-2.5.0.exe (needs Inno Setup 6)
 ```
 
 `build.ps1` needs nothing installed: it uses the C# compiler that comes with .NET Framework 4.8.
 `build-installer.ps1` copies only the files the launcher needs and refuses to build if anything personal (settings,
 keys, logs, backups, dumps or a GitHub token) would end up in the installer.
 
-Test mode, for pictures like the ones above: `"Recomp Launcher.exe" -snapshot home.png -style glow -drawnicons`
+Test mode, for pictures like the ones above: `Cove.exe -snapshot home.png -style glow -drawnicons`
 (`-padscript Y` presses buttons first, `-opensettings` opens Settings).
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `Recomp Launcher.exe` | The launcher (WPF), built from `src\App` |
+| `Cove.exe` | The launcher (WPF), built from `src\App` |
 | `games.json` | The games: names, where their releases are, what each one's setup needs |
 | `recomp-worker.ps1`, `nsp-worker.ps1`, `uninstall-worker.ps1`, `playtime-worker.ps1` | Background jobs: install / update, NSP and XCI extraction, uninstall, play time |
 | `tools\` | `hactool` and `nstool`, to extract dumps |

@@ -10,8 +10,8 @@
 #ifndef MyAppVersion
   #define MyAppVersion "1.0.0"
 #endif
-#define MyAppName "Recomp Launcher"
-#define MyAppExe "Recomp Launcher.exe"
+#define MyAppName "Cove"
+#define MyAppExe "Cove.exe"
 #define Stage "stage"
 
 [Setup]
@@ -19,7 +19,7 @@ AppId={{6E0B3C52-8F4A-4C7B-9C1D-2A7E5B3F9D41}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
-AppPublisher=Recomp Launcher
+AppPublisher=Cove
 DefaultDirName={localappdata}\Programs\{#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -28,7 +28,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir=Output
-OutputBaseFilename=RecompLauncher-Setup-{#MyAppVersion}
+OutputBaseFilename=Cove-Setup-{#MyAppVersion}
 SetupIconFile=..\src\launcher.ico
 UninstallDisplayIcon={app}\{#MyAppExe}
 UninstallDisplayName={#MyAppName}
@@ -45,11 +45,17 @@ Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription
 Name: "vcredist"; Description: "Download and install the Microsoft Visual C++ runtime (most games need it)"; GroupDescription: "Needed by games:"; Check: VCRedistMissing
 
 [InstallDelete]
+; the shortcuts from when it was called Recomp Launcher
+Type: files; Name: "{userprograms}\Recomp Launcher.lnk"
+Type: files; Name: "{userdesktop}\Recomp Launcher.lnk"
 ; the PowerShell launcher of versions before 2.0, replaced by the compiled Recomp Launcher.exe
 Type: files; Name: "{app}\Recomp-Launcher.ps1"
 
 [Files]
 Source: "{#Stage}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; an update over Recomp Launcher: Cove.exe also stands in as the old program, so what still opens that (the old
+; version's update step, old pins) starts Cove; Cove.exe deletes the stand-in once it runs (Brand.cs)
+Source: "{#Stage}\{#MyAppExe}"; DestDir: "{app}"; DestName: "Recomp Launcher.exe"; Flags: ignoreversion onlyifdestfileexists
 
 [Icons]
 ; AppUserModelID matches the one Recomp Launcher.exe sets, so the taskbar groups the window under this shortcut's icon

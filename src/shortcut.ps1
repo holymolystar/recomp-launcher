@@ -1,17 +1,19 @@
-# Creates the Start Menu shortcut "Recomp Launcher" with the launcher's AppUserModelID (RecompLauncher.App, set by
-# Recomp Launcher.exe). The id ties the launcher's window to this shortcut, so the taskbar shows the launcher's icon
-# instead of Windows PowerShell's, and pinning it starts Recomp Launcher.exe.
+# Creates the Start Menu shortcut "Cove" with the launcher's AppUserModelID (RecompLauncher.App, set by Cove.exe).
+# The id ties the launcher's window to this shortcut, so the taskbar shows the launcher's icon instead of Windows
+# PowerShell's, and pinning it starts Cove.exe. The shortcut from when it was called Recomp Launcher goes.
 $src  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root = Split-Path -Parent $src
-$exe  = Join-Path $root 'Recomp Launcher.exe'
-$lnk  = Join-Path ([Environment]::GetFolderPath('Programs')) 'Recomp Launcher.lnk'
+$exe  = Join-Path $root 'Cove.exe'
+$programs = [Environment]::GetFolderPath('Programs')
+$lnk  = Join-Path $programs 'Cove.lnk'
+Remove-Item (Join-Path $programs 'Recomp Launcher.lnk') -ErrorAction SilentlyContinue
 $AppId = 'RecompLauncher.App'
 
 $s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
 $s.TargetPath = $exe
 $s.WorkingDirectory = $root
 $s.IconLocation = "$exe,0"
-$s.Description = 'Play and update Tears of the Kingdom and Super Mario Odyssey recomps'
+$s.Description = 'Cove: your games, recomps and ports, console style'
 $s.Save()
 
 Add-Type -TypeDefinition @'

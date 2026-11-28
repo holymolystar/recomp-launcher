@@ -1,6 +1,6 @@
 ﻿# -Out: build to another file name (for example while the launcher is open)
 param([string]$Out = '')
-# Builds "Recomp Launcher.exe" one folder up with the C# compiler that ships with Windows (.NET Framework 4).
+# Builds "Cove.exe" one folder up with the C# compiler that ships with Windows (.NET Framework 4).
 # Also draws the launcher's logo (a recompile loop around a play button): logo.png next to the exe for the
 # window, and launcher.ico (256 to 16 px) for the exe.
 $src  = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -19,43 +19,40 @@ function Round-Rect($r, $rad) {
     $p.CloseFigure()
     $p
 }
+# Cove's logo: a wave rolling into a cove, in a ring, on a tile from sea blue to violet
 function Draw-Logo([int]$s) {
     $bmp = New-Object Drawing.Bitmap($s, $s)
     $g = [Drawing.Graphics]::FromImage($bmp)
     $g.SmoothingMode = 'AntiAlias'; $g.PixelOffsetMode = 'HighQuality'
     $k = $s / 256.0
+    # the tile: deep sea blue to violet, a light from above
     $r = New-Object Drawing.RectangleF((8 * $k), (8 * $k), (240 * $k), (240 * $k))
     $tile = Round-Rect $r (58 * $k)
-    $bg = New-Object Drawing.Drawing2D.LinearGradientBrush($r, [Drawing.Color]::FromArgb(39, 214, 199), [Drawing.Color]::FromArgb(108, 92, 231), [single]45)
+    $bg = New-Object Drawing.Drawing2D.LinearGradientBrush($r, [Drawing.Color]::FromArgb(47, 168, 255), [Drawing.Color]::FromArgb(109, 76, 230), [single]55)
     $g.FillPath($bg, $tile)
-    $shine = New-Object Drawing.Drawing2D.LinearGradientBrush($r, [Drawing.Color]::FromArgb(70, 255, 255, 255), [Drawing.Color]::FromArgb(0, 255, 255, 255), [single]90)
+    $shine = New-Object Drawing.Drawing2D.LinearGradientBrush($r, [Drawing.Color]::FromArgb(80, 255, 255, 255), [Drawing.Color]::FromArgb(0, 255, 255, 255), [single]90)
     $g.FillPath($shine, $tile)
-
-    # recompile loop: an open circle with an arrowhead
-    $c = 128 * $k; $rad = 74 * $k
-    $pen = New-Object Drawing.Pen([Drawing.Color]::White, [single](17 * $k))
-    $pen.StartCap = 'Round'; $pen.EndCap = 'Flat'
-    $start = -50; $sweep = 285
-    $g.DrawArc($pen, [single]($c - $rad), [single]($c - $rad), [single](2 * $rad), [single](2 * $rad), [single]$start, [single]$sweep)
-    $t = ($start + $sweep) * [Math]::PI / 180
-    $px = $c + $rad * [Math]::Cos($t); $py = $c + $rad * [Math]::Sin($t)
-    $tx = -[Math]::Sin($t); $ty = [Math]::Cos($t)   # clockwise direction
-    $nx = [Math]::Cos($t); $ny = [Math]::Sin($t)
-    $head = [Drawing.PointF[]]@(
-        (New-Object Drawing.PointF([single]($px + $tx * 26 * $k), [single]($py + $ty * 26 * $k))),
-        (New-Object Drawing.PointF([single]($px + $nx * 22 * $k - $tx * 2 * $k), [single]($py + $ny * 22 * $k - $ty * 2 * $k))),
-        (New-Object Drawing.PointF([single]($px - $nx * 22 * $k - $tx * 2 * $k), [single]($py - $ny * 22 * $k - $ty * 2 * $k)))
-    )
-    $g.FillPolygon([Drawing.Brushes]::White, $head)
-
-    # play button in the middle
-    $play = New-Object Drawing.Drawing2D.GraphicsPath
-    $play.AddPolygon([Drawing.PointF[]]@(
-        (New-Object Drawing.PointF([single](110 * $k), [single](94 * $k))),
-        (New-Object Drawing.PointF([single](110 * $k), [single](162 * $k))),
-        (New-Object Drawing.PointF([single](166 * $k), [single](128 * $k)))
-    ))
-    $g.FillPath([Drawing.Brushes]::White, $play)
+    # the cove: a circle, and inside it a wave rolling in
+    $c = 128 * $k; $rad = 76 * $k
+    $circle = New-Object Drawing.Drawing2D.GraphicsPath
+    $circle.AddEllipse([single]($c - $rad), [single]($c - $rad), [single](2 * $rad), [single](2 * $rad))
+    $g.SetClip($circle)
+    # the sea: a wave across the middle, a curl at its crest, filled down to the bottom
+    $wave = New-Object Drawing.Drawing2D.GraphicsPath
+    $wave.AddBezier([single](40 * $k), [single](166 * $k), [single](80 * $k), [single](134 * $k), [single](104 * $k), [single](122 * $k), [single](132 * $k), [single](128 * $k))
+    $wave.AddBezier([single](132 * $k), [single](128 * $k), [single](164 * $k), [single](134 * $k), [single](172 * $k), [single](162 * $k), [single](150 * $k), [single](168 * $k))
+    $wave.AddBezier([single](150 * $k), [single](168 * $k), [single](176 * $k), [single](184 * $k), [single](200 * $k), [single](156 * $k), [single](220 * $k), [single](146 * $k))
+    $wave.AddLine([single](220 * $k), [single](146 * $k), [single](220 * $k), [single](230 * $k))
+    $wave.AddLine([single](220 * $k), [single](230 * $k), [single](40 * $k), [single](230 * $k))
+    $wave.CloseFigure()
+    $g.FillPath([Drawing.Brushes]::White, $wave)
+    # a second, lighter swell behind it
+    $swell = New-Object Drawing.Pen([Drawing.Color]::FromArgb(150, 255, 255, 255), [single](9 * $k)); $swell.StartCap = 'Round'; $swell.EndCap = 'Round'
+    $g.DrawBezier($swell, [single](70 * $k), [single](114 * $k), [single](96 * $k), [single](100 * $k), [single](124 * $k), [single](100 * $k), [single](150 * $k), [single](110 * $k))
+    $g.ResetClip()
+    # the ring round it
+    $ring = New-Object Drawing.Pen([Drawing.Color]::White, [single](14 * $k))
+    $g.DrawEllipse($ring, [single]($c - $rad), [single]($c - $rad), [single](2 * $rad), [single](2 * $rad))
     $g.Dispose()
     $bmp
 }
@@ -107,11 +104,11 @@ if ((Test-Path (Join-Path $wm 'Windows.Devices.winmd')) -and (Test-Path (Join-Pa
 # src\lib\webview2; its three files go next to the program
 $wv2 = Join-Path $src 'lib\webview2'
 $refs += "/r:$(Join-Path $wv2 'Microsoft.Web.WebView2.Core.dll')", "/r:$(Join-Path $wv2 'Microsoft.Web.WebView2.Wpf.dll')"
-$outExe = if ($Out) { $Out } else { Join-Path $root 'Recomp Launcher.exe' }
+$outExe = if ($Out) { $Out } else { Join-Path $root 'Cove.exe' }
 foreach ($f in 'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.Wpf.dll', 'WebView2Loader.dll') {
     $to = Join-Path (Split-Path -Parent $outExe) $f
     if (-not (Test-Path $to) -or (Get-Item $to).Length -ne (Get-Item (Join-Path $wv2 $f)).Length) { Copy-Item (Join-Path $wv2 $f) $to -Force }
 }
 & $csc /nologo /target:winexe /optimize+ /platform:anycpu /codepage:65001 /nowarn:618,649 "/win32icon:$ico" @refs @res @defines `
-    "/out:$(if ($Out) { $Out } else { Join-Path $root 'Recomp Launcher.exe' })" (Get-ChildItem $app -Filter *.cs | ForEach-Object { $_.FullName })
+    "/out:$(if ($Out) { $Out } else { Join-Path $root 'Cove.exe' })" (Get-ChildItem $app -Filter *.cs | ForEach-Object { $_.FullName })
 exit $LASTEXITCODE

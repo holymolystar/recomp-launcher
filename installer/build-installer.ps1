@@ -1,4 +1,4 @@
-﻿# Builds installer\Output\RecompLauncher-Setup-<version>.exe with Inno Setup 6.
+﻿# Builds installer\Output\Cove-Setup-<version>.exe with Inno Setup 6.
 # Copies only what the launcher needs into installer\stage first (an allow list, so your settings.json with its
 # GitHub token, cache, play time, ROM paths, logs, backups and dumps never end up in the installer).
 # Usage:  powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1 [-Version 1.2.0] [-UpdaterDir <path>]
@@ -22,7 +22,7 @@ if (-not $iscc) { throw 'Inno Setup 6 is not installed. Install it with:  winget
 # ---- stage ----
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory $stage | Out-Null
-$files = 'Recomp Launcher.exe', 'games.json', 'logo.png',
+$files = 'Cove.exe', 'games.json', 'logo.png',
          'recomp-worker.ps1', 'nsp-worker.ps1', 'playtime-worker.ps1', 'uninstall-worker.ps1',
          'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.Wpf.dll', 'WebView2Loader.dll'   # the browser (Microsoft's WebView2)
 foreach ($f in $files) {
@@ -58,4 +58,8 @@ if ($bad) { throw "Refusing to build, personal files staged: $($bad.FullName -jo
 # ---- compile ----
 & $iscc /Q "/DMyAppVersion=$Version" (Join-Path $here 'RecompLauncher.iss')
 if ($LASTEXITCODE) { throw "ISCC failed ($LASTEXITCODE)" }
-Get-ChildItem (Join-Path $here 'Output') -Filter "RecompLauncher-Setup-$Version.exe" | ForEach-Object { "Built: $($_.FullName)" }
+Get-ChildItem (Join-Path $here 'Output') -Filter "Cove-Setup-$Version.exe" | ForEach-Object {
+    # the same installer under the old name too: Recomp Launcher 2.5 looks for that name when it updates itself
+    Copy-Item $_.FullName (Join-Path $_.DirectoryName "RecompLauncher-Setup-$Version.exe") -Force
+    "Built: $($_.FullName) (and RecompLauncher-Setup-$Version.exe for 2.5's updater)"
+}

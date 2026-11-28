@@ -9,7 +9,8 @@
   "mario": 1,
   "lego": 7,
   "xbox": 8,
-  "steam": 9
+  "steam": 9,
+  "free": 10
  },
  "Order": [
   "botw",
@@ -225,7 +226,15 @@
   "burnout3",
   "dkc2",
   "roadrash64",
-  "ac6"
+  "ac6",
+  "stk",
+  "supertux",
+  "spd",
+  "teeworlds",
+  "luanti",
+  "endlesssky",
+  "cdda",
+  "openra"
  ],
  "Games": [
   {
@@ -6660,6 +6669,198 @@
     "Formats": [
      "Extracted disc in the assets folder (default.xex)"
     ]
+   }
+  },
+  {
+   "Id": "stk",
+   "Name": "SuperTuxKart",
+   "Short": "STK",
+   "Source": "SUPERTUXKART  •  FREE  •  GITHUB",
+   "Exe": "stk-code\\build-x86_64\\bin\\supertuxkart.exe",
+   "Proc": "supertuxkart",
+   "SettingsKey": "StkDir",
+   "Repo": "supertuxkart/stk-code",
+   "Asset": "SuperTuxKart-*-win.zip",
+   "Accent": "#2C7CD6",
+   "Accent2": "#F2B630",
+   "Needs": "Nothing: a kart racer with Tux and friends, races, battles and online play. It's free and open source; the launcher downloads it from its own GitHub releases.",
+   "DefaultDir": "C:\\Games\\SuperTuxKart",
+   "Series": "free",
+   "Platform": "PC",
+   "SettingsLabel": "SuperTuxKart",
+   "CheckFile": "stk-code\\build-x86_64\\bin\\supertuxkart.exe",
+   "Free": true,
+   "Rom": {
+    "Kind": "none",
+    "Formats": []
+   }
+  },
+  {
+   "Id": "supertux",
+   "Name": "SuperTux",
+   "Short": "ST",
+   "Source": "SUPERTUX  •  FREE  •  GITHUB",
+   "Exe": "bin\\supertux2.exe",
+   "Proc": "supertux2",
+   "SettingsKey": "SupertuxDir",
+   "Repo": "SuperTux/supertux",
+   "Asset": "SuperTux-*-win64-portable.zip",
+   "Accent": "#3FA0E0",
+   "Accent2": "#8CD45A",
+   "Needs": "Nothing: a classic jump-and-run with Tux through ice, forest and castle worlds. It's free and open source; the launcher downloads it from its own GitHub releases.",
+   "DefaultDir": "C:\\Games\\SuperTux",
+   "Series": "free",
+   "Platform": "PC",
+   "SettingsLabel": "SuperTux",
+   "CheckFile": "bin\\supertux2.exe",
+   "Free": true,
+   "Rom": {
+    "Kind": "none",
+    "Formats": []
+   }
+  },
+  {
+   "Id": "spd",
+   "Name": "Shattered Pixel Dungeon",
+   "Short": "SPD",
+   "Source": "SHATTERED PIXEL DUNGEON  •  FREE  •  GITHUB",
+   "Exe": "Shattered Pixel Dungeon.exe",
+   "Proc": "Shattered Pixel Dungeon",
+   "SettingsKey": "SpdDir",
+   "Repo": "00-Evan/shattered-pixel-dungeon",
+   "Asset": "ShatteredPD-*-Windows.zip",
+   "Accent": "#4A3B6B",
+   "Accent2": "#D9A441",
+   "Needs": "Nothing: a pixel-art roguelike: every run a new dungeon, with heroes to unlock. It's free and open source; the launcher downloads it from its own GitHub releases.",
+   "DefaultDir": "C:\\Games\\Shattered Pixel Dungeon",
+   "Series": "free",
+   "Platform": "PC",
+   "SettingsLabel": "Shattered Pixel Dungeon",
+   "CheckFile": "Shattered Pixel Dungeon.exe",
+   "Free": true,
+   "Rom": {
+    "Kind": "none",
+    "Formats": []
+   }
+  },
+  {
+   "Id": "teeworlds",
+   "Name": "Teeworlds",
+   "Short": "TW",
+   "Source": "TEEWORLDS  •  FREE  •  GITHUB",
+   "Exe": "teeworlds.exe",
+   "Proc": "teeworlds",
+   "SettingsKey": "TeeworldsDir",
+   "Repo": "teeworlds/teeworlds",
+   "Asset": "teeworlds-*-win64.zip",
+   "Accent": "#D45A3F",
+   "Accent2": "#F2C95A",
+   "Needs": "Nothing: a fast 2D online shooter with grappling hooks. It's free and open source; the launcher downloads it from its own GitHub releases.",
+   "DefaultDir": "C:\\Games\\Teeworlds",
+   "Series": "free",
+   "Platform": "PC",
+   "SettingsLabel": "Teeworlds",
+   "CheckFile": "teeworlds.exe",
+   "Free": true,
+   "Rom": {
+    "Kind": "none",
+    "Formats": []
+   }
+  },
+  {
+   "Id": "luanti",
+   "Name": "Luanti",
+   "Short": "LU",
+   "Source": "LUANTI  •  FREE  •  GITHUB",
+   "Exe": "bin\\luanti.exe",
+   "Proc": "luanti",
+   "SettingsKey": "LuantiDir",
+   "Repo": "luanti-org/luanti",
+   "Asset": "luanti-*-win64.zip",
+   "Accent": "#3FA34D",
+   "Accent2": "#8CD45A",
+   "Needs": "Nothing: a voxel world to build and explore (formerly Minetest), with thousands of free games and mods to add from inside it. It's free and open source; the launcher downloads it from its own GitHub releases.",
+   "DefaultDir": "C:\\Games\\Luanti",
+   "Series": "free",
+   "Platform": "PC",
+   "SettingsLabel": "Luanti",
+   "CheckFile": "bin\\luanti.exe",
+   "Free": true,
+   "Rom": {
+    "Kind": "none",
+    "Formats": []
+   }
+  },
+  {
+   "Id": "endlesssky",
+   "Name": "Endless Sky",
+   "Short": "ES",
+   "Source": "ENDLESS SKY  •  FREE  •  GITHUB",
+   "Exe": "Endless Sky.exe",
+   "Proc": "Endless Sky",
+   "SettingsKey": "EndlessskyDir",
+   "Repo": "endless-sky/endless-sky",
+   "Asset": "EndlessSky-win64-*.zip",
+   "Accent": "#1C2F7A",
+   "Accent2": "#6FB4FF",
+   "Needs": "Nothing: a space trading and combat game: fly, trade, fight and explore a galaxy. It's free and open source; the launcher downloads it from its own GitHub releases.",
+   "DefaultDir": "C:\\Games\\Endless Sky",
+   "Series": "free",
+   "Platform": "PC",
+   "SettingsLabel": "Endless Sky",
+   "CheckFile": "Endless Sky.exe",
+   "Free": true,
+   "Rom": {
+    "Kind": "none",
+    "Formats": []
+   }
+  },
+  {
+   "Id": "cdda",
+   "Name": "Cataclysm: Dark Days Ahead",
+   "Short": "CDDA",
+   "Source": "CATACLYSM: DARK DAYS AHEAD  •  FREE  •  GITHUB",
+   "Exe": "cataclysm-tiles.exe",
+   "Proc": "cataclysm-tiles",
+   "SettingsKey": "CddaDir",
+   "Repo": "CleverRaven/Cataclysm-DDA",
+   "Asset": "cdda-windows-with-graphics-and-sounds-x64-*.zip",
+   "Accent": "#5A6B3B",
+   "Accent2": "#C24D00",
+   "Needs": "Nothing: a deep survival roguelike in a world gone wrong, with graphics and sounds. It's free and open source; the launcher downloads it from its own GitHub releases.",
+   "DefaultDir": "C:\\Games\\Cataclysm DDA",
+   "Series": "free",
+   "Platform": "PC",
+   "SettingsLabel": "Cataclysm: Dark Days Ahead",
+   "CheckFile": "cataclysm-tiles.exe",
+   "Free": true,
+   "Rom": {
+    "Kind": "none",
+    "Formats": []
+   }
+  },
+  {
+   "Id": "openra",
+   "Name": "OpenRA",
+   "Short": "ORA",
+   "Source": "OPENRA  •  FREE  •  GITHUB",
+   "Exe": "RedAlert.exe",
+   "Proc": "RedAlert",
+   "SettingsKey": "OpenraDir",
+   "Repo": "OpenRA/OpenRA",
+   "Asset": "OpenRA-*-x64-winportable.zip",
+   "Accent": "#A1242E",
+   "Accent2": "#E8A57C",
+   "Needs": "Nothing: classic real-time strategy (Red Alert, Tiberian Dawn, Dune 2000) remade. On its first start it downloads the original games' data, which their maker gave away for free. It's free and open source; the launcher downloads it from its own GitHub releases.",
+   "DefaultDir": "C:\\Games\\OpenRA",
+   "Series": "free",
+   "Platform": "PC",
+   "SettingsLabel": "OpenRA",
+   "CheckFile": "RedAlert.exe",
+   "Free": true,
+   "Rom": {
+    "Kind": "none",
+    "Formats": []
    }
   }
  ]
