@@ -4,9 +4,9 @@
 
 One console-style home for PC recomps, decomps and native ports, and for your Steam, Epic Games and GOG games.
 It shows the installed and latest release of each game, installs a game the first time from your own game files,
-plays it, and updates one or all of them. Made for a controller, and it works just as well with a mouse and keyboard.
+plays it, and updates one or all of them. Made for a controller, and it works just as well with a mouse and keyboard. Written in Rust.
 
-![Home in the Glow style](docs/screenshots/home-glow.png)
+![Home in the Glow style](docs/screenshots/home-glow.jpg)
 
 **Download:** `Cove-Setup-<version>.exe` from [Releases](../../releases). The launcher updates itself after that.
 
@@ -15,7 +15,7 @@ you get them.
 
 ## What's in it
 
-- **216 games**: recomps and ports for N64, GameCube, Wii, Wii U, Switch, Switch 2, Xbox, Xbox 360, PS1 to PS4,
+- **234 games**: recomps and ports for N64, GameCube, Wii, Wii U, Switch, Switch 2, Xbox, Xbox 360, PS1 to PS4,
   the Game Boys, NDS, SNES and more, each installed from its own project's GitHub (or its own site) releases.
 - **Your PC stores**: your Steam library (installed games on Home, Install with Steam for the rest), Epic Games and
   GOG, each with the store's artwork. Start, install and uninstall go through the store.
@@ -24,29 +24,35 @@ you get them.
 - **Discs and dumps**: NSP / XCI extraction, disc conversion and two-disc games (The Force Unleashed) are handled for
   you; the game page says what each game needs.
 
-## Three looks, the same launcher
+## Four looks, the same launcher
 
 Pick a style in Settings > Theme; each has a few colour themes. Everything works the same in every style: only the
 look changes.
 
 | | |
 |---|---|
-| ![Glow](docs/screenshots/home-glow.png) | ![Glow Light](docs/screenshots/home-glow-light.png) |
-| **Glow** (the standard): glossy rounded icons on a soft violet glow, the picked game big at the top, a tab bar and a grid that starts with Jump back in | Glow Light |
-| ![Console](docs/screenshots/home-console.png) | ![Channels](docs/screenshots/home-channels.png) |
+| ![Glow](docs/screenshots/home-glow.jpg) | ![Glow Light](docs/screenshots/home-glow-light.jpg) |
+| **Glow** (the standard): glossy tiles on a frosted panel, the picked game big at the top, a bar of coloured buttons | Glow Light |
+| ![Console](docs/screenshots/home-console.jpg) | ![Channels](docs/screenshots/home-channels.jpg) |
 | **Console**: a handheld console's home screen, flat and plain, a row of big tiles with round buttons | **Channels**: white and silver channel tiles, three high, with soft blue rims |
-
-A fourth style, **Cinema**, puts a shelf of wide tiles under a big picture of the picked game.
+| ![Cinema](docs/screenshots/home-cinema.jpg) | ![Consoles](docs/screenshots/consoles.jpg) |
+| **Cinema**: a shelf of wide tiles under a big picture of the picked game | **Consoles** (in Glow): press the left stick to go through your games console by console |
 
 ## The game page
 
-Everything about one game: what's installed and what's out, its status, play time and size, Start, Update, What's
-new, and the rest as tiles (its folder, save backups, Uninstall, favourite, collections, hide, achievements, test
+Everything about one game: what it is, what's installed and what's out, how long you've played, Start, Update, What's
+new, and the rest as tiles (its folder, save backups, Uninstall, favourite, collections, hide, older and test
 versions, online play, Pixel art).
 
-| | |
-|---|---|
-| ![Game page, Glow](docs/screenshots/game-page.png) | ![Game page, Channels](docs/screenshots/game-page-channels.png) |
+![Game page](docs/screenshots/game-page.jpg)
+
+## The Plaza
+
+A little town square in 3D where everyone's character walks about. Pick them up, throw them, stack them, drop them on
+the trampoline or in the fountain, or whistle and have them all come running. Your profiles are there, friends drop by, and
+there are different visitors every day. It gets dark in the evening, and it snows in winter.
+
+![The Plaza](docs/screenshots/plaza.jpg)
 
 ## Made for a controller
 
@@ -59,36 +65,32 @@ versions, online play, Pixel art).
 - **Settings > Controller** shows your controller live: every button lights up, the sticks move and the triggers fill.
   A test checks each button, how far round each stick reaches, stick drift and vibration.
 
-![Settings > Controller](docs/screenshots/settings-controller.png)
-
 ## Friends, music and more on Home
 
-- **Friends**: everyone has a friend code; add friends by their code and see who's online and what they're playing.
+- **Friends**: everyone has a friend code; send yours as an invite, and see who's online and what they're playing.
+- **Achievements** for every game: Steam's own for Steam games, sixteen of Cove's for the rest, and your
+  RetroAchievements progress when you add your account.
 - **Music**: what Spotify (or VLC, foobar2000, MusicBee, ...) is playing, with play / pause, next and previous,
   right on Home and in the in-game menu. No login: it uses the media keys.
 - **Mail**: a letter for each new release of your games, and notes from the launcher.
-- **Achievements**, the **Album** (screenshots from the in-game menu), a **message board**, the weather, the
+- The **Album** (screenshots from the in-game menu), a **message board**, the weather, the
   controller's battery, a **phone remote**, **Discord** status, and **online play** over Tailscale for the games that
   have it.
 
-## Pixel art and Flip book
+![Achievements](docs/screenshots/achievements.jpg)
 
-| | |
-|---|---|
-| ![Pixel art](docs/screenshots/pixel-art.png) | ![Flip book](docs/screenshots/flip-book.png) |
-| **Pixel art**: draw a game's icon yourself, pixel by pixel, starting from its own icon. A, hold to draw; LB / RB colour; Y fill; RT takes a colour | **Flip book**: draw little animations frame by frame, with the frame before showing faintly underneath. Play them, and save them as GIFs |
+**Pixel art** draws a game's icon yourself, pixel by pixel, starting from its own icon. **Flip book** draws little
+animations frame by frame, and saves them as GIFs.
 
 ## Profiles and characters
 
 Several people can share the launcher, each with their own picture, name and **saves**: when a game starts, the
 current profile's saves are put in place first (all or nothing: if anything fails, everything goes back as it was).
 
-The **character creator** makes your character: 16 tabs (face, hair, eyes, clothes, hat, pose, backdrop...), parts
-and colours shown on your own character, sliders, Random and Undo.
+The **character maker** makes your character in 3D: 16 tabs (face, hair, eyes, clothes, hat, pose, backdrop...), every
+choice shown on your own character, with colours, sliders, Random and Undo.
 
-| | |
-|---|---|
-| ![The character creator](docs/screenshots/creator.png) | ![Who's playing?](docs/screenshots/who-is-playing.png) |
+![The character maker](docs/screenshots/creator.jpg)
 
 ## TV & Movies
 
@@ -98,29 +100,37 @@ archive, subtitles and profiles. **Recomp TV** in `samsung-tv\` is the same for 
 ## Install
 
 - Installs for your user only (`%LOCALAPPDATA%\Programs\Cove`; an update keeps the old Recomp Launcher folder), so no admin rights are needed.
-- Works on a clean Windows 10 or 11 PC: .NET Framework 4.8 and WPF are part of Windows.
+- Works on a clean Windows 10 or 11 PC (64-bit): Cove needs nothing else installed.
 - Offers to install the Microsoft Visual C++ runtime if it's missing (most games need it; that step asks for admin).
 - Uninstall from Windows Settings > Apps. Your settings, play time, save backups and dumps are kept for a reinstall.
 
 ## Build
 
+With [Rust](https://rustup.rs) (and Visual Studio's C++ build tools, which it asks for):
+
 ```powershell
-src\build.ps1                                   # Cove.exe (the C# compiler built into Windows) and its icon
-installer\build-installer.ps1 -Version 2.5.0    # installer\Output\Cove-Setup-2.5.0.exe (needs Inno Setup 6)
+cd rust
+cargo build --release     # rust\target\release\cove.exe; it finds games.json in the folders above it
 ```
 
-`build.ps1` needs nothing installed: it uses the C# compiler that comes with .NET Framework 4.8.
-`build-installer.ps1` copies only the files the launcher needs and refuses to build if anything personal (settings,
-keys, logs, backups, dumps or a GitHub token) would end up in the installer.
+The installer (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)):
+
+```powershell
+installer\build-installer.ps1 -UpdaterDir <the TotK Updater's folder>
+```
+
+It builds `Cove.exe`, copies only the files the launcher needs, and refuses to build if anything personal (settings,
+keys, logs, backups, dumps or a GitHub token) would end up in the installer. For friends to work, put your friends
+server's address in `friends-server.txt` first (see `server\friends`).
 
 Test mode, for pictures like the ones above: `Cove.exe -snapshot home.png -style glow -drawnicons`
-(`-padscript Y` presses buttons first, `-opensettings` opens Settings).
+(`-focus plaza`, `-focus page:totk` and `-opensettings` open those first). It never changes your settings.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `Cove.exe` | The launcher (WPF), built from `src\App` |
+| `rust\` | The launcher's source: `Cove.exe` is built from it |
 | `games.json` | The games: names, where their releases are, what each one's setup needs |
 | `recomp-worker.ps1`, `nsp-worker.ps1`, `uninstall-worker.ps1`, `playtime-worker.ps1` | Background jobs: install / update, NSP and XCI extraction, uninstall, play time |
 | `tools\` | `hactool` and `nstool`, to extract dumps |

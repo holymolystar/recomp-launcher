@@ -18,9 +18,6 @@ installer/Output/
 
 *.tmp
 
-# The macOS launcher's build output
-mac/.build/
-mac/build/
 cache/
 
 # Your own launcher data: mail, the board's diary, and your friends server's address (the installer carries the
@@ -28,14 +25,13 @@ cache/
 mail.json
 board.json
 friends-server.txt
-# Copies the build puts beside the launcher (the originals are in src/lib/webview2)
-/Microsoft.Web.WebView2.Core.dll
-/Microsoft.Web.WebView2.Wpf.dll
-/WebView2Loader.dll
+portwatch.json
+# The built launcher (installer/build-installer.ps1 puts it here; it's in the installer on the Releases page)
+/Cove.exe
 
-# DolphinTool, downloaded by the launcher when a disc needs converting (DiscTool.cs)
+# DolphinTool, downloaded by the launcher when a disc needs converting (disc.rs)
 tools/dolphin/
-# the TV app: your IPTV logins (encrypted), what you watched (TvData.cs)
+# the TV app: your IPTV logins (encrypted), what you watched (tv.rs)
 tv.json
 tv-prefs.json
 tv-player.json
@@ -43,3 +39,7 @@ tv-safe.json
 subtitles/
 tvavatars/
 tools/mpv/
+
+# Harbor for Windows: its build (windows-app/build.ps1 makes it)
+Harbor/
+windows-app/harbor.ico
