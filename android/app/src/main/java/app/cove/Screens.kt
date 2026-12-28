@@ -300,6 +300,15 @@ fun GamePage(g: Game) {
                 Muted(g.needs, Modifier.padding(top = 4.dp), 14.sp)
                 if (g.android && g.setup.isEmpty() && !g.needs.startsWith("Nothing")) Muted("Written for the PC version: on the phone, copy your game file over first and pick it when the game asks.", Modifier.padding(top = 8.dp))
             }
+            if (g.snapdragon) Panel {
+                Words("Snapdragon phones only", weight = FontWeight.Bold)
+                val chip = if (android.os.Build.VERSION.SDK_INT >= 31) android.os.Build.SOC_MANUFACTURER else ""
+                Muted(when {
+                    chip.equals("QTI", true) || chip.equals("Qualcomm", true) -> "This phone has one."
+                    chip.isBlank() || chip == android.os.Build.UNKNOWN -> "The project doesn't support other chips."
+                    else -> "This phone has a chip from $chip, so this game probably won't work on it."
+                }, Modifier.padding(top = 4.dp), 14.sp)
+            }
             if (g.setup.isNotEmpty()) Panel {
                 Words("How to set it up", weight = FontWeight.Bold)
                 g.setup.forEachIndexed { i, s ->
@@ -490,7 +499,7 @@ fun SettingsScreen() {
         }
         Section("Cover screen")
         Muted("PC controls: on the phone, open Settings > Cover screen > Widgets and add Cove. For all of Cove on the cover screen, add it in Good Lock's MultiStar.", size = 14.sp)
-        Muted("Cove 3.1.0 for Android", Modifier.padding(top = 8.dp))
+        Muted("Cove 3.2.0 for Android", Modifier.padding(top = 8.dp))
     }
     if (forget) AlertDialog({ forget = false }, { TextButton({ forget = false; c.withFriends("Your friend code is deleted.") { forget() } }) { Text("Delete") } }, dismissButton = { TextButton({ forget = false }) { Text("Keep") } },
         title = { Text("Delete your friend code?") }, text = { Text("Your friends lose you from their list, and you can't get this code back.") })

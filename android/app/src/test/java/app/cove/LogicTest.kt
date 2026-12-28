@@ -15,6 +15,13 @@ class LogicTest {
         assertEquals("app-release.apk", Releases.pick(listOf(rel("c", true, "app-debug.apk", "app-release.apk")), phone)!!.asset.name)
         assertEquals("ShatteredPD-v4.0.4-Android.apk", Releases.pick(listOf(rel("1", false, "ShatteredPD-v4.0.4-GPlay.apk", "ShatteredPD-v4.0.4-Android.apk")), phone)!!.asset.name)
     }
+    @Test fun picksTheNormalBuildAmongVariants() {
+        fun of(vararg n: String) = Releases.pick(listOf(rel("1", false, *n)), phone)!!.asset.name
+        assertEquals("mhriseport-v1.apk", of("mhriseport-v1-antutu.apk", "mhriseport-v1-ludashi.apk", "mhriseport-v1.apk"))
+        assertEquals("odyssey-0.6.apk", of("odyssey-0.6-armv8.0.apk", "odyssey-0.6.apk"))
+        assertEquals("DOOM-arm64.apk", of("DOOM-arm64-android10.apk", "DOOM-arm64.apk"))
+        assertEquals("tsukihime_recomp_from_phone.apk", of("tsukihime_recomp_from_phone.apk", "tsukihime_recomp_with_pc.apk"))
+    }
     @Test fun leavesOutWhatDoesNotFit() {
         assertNull(Releases.pick(listOf(rel("1", false, "a-x86_64.apk", "game-windows.zip")), phone))
         assertNull(Releases.pick(emptyList(), phone))
@@ -42,13 +49,13 @@ class LogicTest {
     @Test fun phoneGamesAreComplete() {
         fun read(f: String) = java.io.File(f).readText().removePrefix("\uFEFF")
         val l = org.json.JSONArray(read("src/main/assets/phone-games.json")).objects()
-        val known = org.json.JSONObject(read("../../games.json")).getJSONArray("Games").objects().map { it.str("Id") }
-        assertEquals(14, l.size)
-        assertEquals("an id is used twice", l.size, (l.map { it.str("Id") }.toSet() - known.toSet()).size)
+        val known = org.json.JSONObject(read("../../games.json")).getJSONArray("Games").objects().map { it.str("Id") }.toSet()
+        assertEquals("an id is used twice", l.size, l.map { it.str("Id") }.toSet().size)
         l.forEach { g ->
-            listOf("Name", "Short", "Needs", "Platform").forEach { assertTrue("${g.str("Id")} $it", g.str(it).isNotEmpty()) }
+            val own = g.str("Id") !in known
+            (listOf("Needs") + if (own) listOf("Name", "Short", "Platform") else emptyList()).forEach { assertTrue("${g.str("Id")} $it", g.str(it).isNotEmpty()) }
             assertTrue(Regex("[\\w.-]+/[\\w.-]+").matches(g.str("Repo")))
-            listOf("Accent", "Accent2").forEach { assertTrue(Regex("#[0-9A-F]{6}").matches(g.str(it))) }
+            if (own) listOf("Accent", "Accent2").forEach { assertTrue(Regex("#[0-9A-F]{6}").matches(g.str(it))) }
             assertTrue(g.getJSONArray("Setup").strings().let { s -> s.size >= 3 && s.all { it.isNotBlank() } })
         }
     }

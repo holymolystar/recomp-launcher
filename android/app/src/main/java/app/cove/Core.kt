@@ -10,11 +10,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
-/** A game from the launcher's games.json, or from phone-games.json (only for the phone; those have `setup` steps). */
+/** A game from the launcher's games.json, or from phone-games.json (for the phone; those have `setup` steps). */
 data class Game(
     val id: String, val name: String, val short: String, val repo: String, val needs: String, val platform: String,
     val c1: Color, val c2: Color, val rank: Int, val android: Boolean,
-    val setup: List<String> = emptyList(),
+    val setup: List<String> = emptyList(), val snapdragon: Boolean = false,
 )
 
 fun hex(s: String): Color = try { Color(android.graphics.Color.parseColor(s)) } catch (_: Exception) { Color(0xFF3A4A5A) }
@@ -32,9 +32,13 @@ fun loadGames(c: Context): List<Game> {
     fun game(it: JSONObject, android: Boolean): Game {
         val id = it.str("Id")
         return Game(id, it.str("Name"), it.str("Short"), it.str("Repo"), it.str("Needs"), it.str("Platform"),
-            hex(it.str("Accent")), hex(it.str("Accent2")), order[id] ?: 9999, android, it.optJSONArray("Setup")?.strings().orEmpty())
+            hex(it.str("Accent")), hex(it.str("Accent2")), order[id] ?: 9999, android, it.optJSONArray("Setup")?.strings().orEmpty(), it.optBoolean("Snapdragon"))
     }
-    return (root.getJSONArray("Games").objects().map { game(it, it.str("Id") in on) } + JSONArray(read("phone-games.json")).objects().map { game(it, true) }).sortedWith(compareBy({ it.rank }, { it.name }))
+    // a phone game with the id of one on the PC is the same game: the phone's project, needs and steps go over the PC's
+    val phone = JSONArray(read("phone-games.json")).objects().associateBy { it.str("Id") }
+    val pc = root.getJSONArray("Games").objects()
+    val both = pc.map { g -> phone[g.str("Id")]?.let { p -> p.keys().forEach { g.put(it, p.get(it)) } }; game(g, g.str("Id") in on || g.str("Id") in phone) }
+    return (both + (phone - pc.map { it.str("Id") }.toSet()).values.map { game(it, true) }).sortedWith(compareBy({ it.rank }, { it.name }))
 }
 
 /** The launcher's themes (rust/src/theme.rs). */

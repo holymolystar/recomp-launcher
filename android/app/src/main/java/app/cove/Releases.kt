@@ -26,7 +26,8 @@ object Releases {
     /** How well an .apk fits this phone (higher is better), or null when it doesn't. `abis`: the phone's, best first. */
     fun fit(name: String, abis: List<String>): Int? {
         val n = name.lowercase()
-        if (!n.endsWith(".apk") || listOf("debug", "gplay", "android10", "shell").any { it in n }) return null
+        // left out: other stores' and older phones' builds, ones that pose as a benchmark app, ones that need a PC or an earlier install
+        if (!n.endsWith(".apk") || listOf("debug", "gplay", "android10", "shell", "antutu", "ludashi", "armv8.0", "with_pc", "patch").any { it in n }) return null
         val abi = when {
             Regex("x86[_-]64").containsMatchIn(n) -> "x86_64"
             "x86" in n -> "x86"

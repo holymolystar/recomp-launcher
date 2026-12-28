@@ -239,5 +239,646 @@
    "Copy your game file into that user folder, and recomp-android into its msr folder.",
    "Start the app again and press Play."
   ]
+ },
+ {
+  "Id": "las",
+  "Repo": "peiikai/LASRecomp",
+  "Needs": "The exefs and romfs folders from your own copy of Link's Awakening (1.0.0, 1.0.1 or 1.1.0). About 15 GB free. No PC needed after that. Touch controls.",
+  "Setup": [
+   "Copy the exefs and romfs folders into one folder on the phone (not inside Android/data).",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Choose that folder. The app builds the game on the phone, once.",
+   "Keep the phone charging and the app open while it works."
+  ]
+ },
+ {
+  "Id": "eow",
+  "Repo": "Nycolazs/EoWRecomp",
+  "Needs": "Not playable yet: this is an early test version. It takes the game file from your own copy of Echoes of Wisdom.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Choose the folder with your game file. The app builds the game on the phone."
+  ]
+ },
+ {
+  "Id": "mpr",
+  "Repo": "gminustwo/primerecomp",
+  "Needs": "Only for trying out: nobody has got past the title screen on Android yet, as far as the project says. Needs the exefs and romfs of your own Metroid Prime Remastered 1.0.0 (no updates), a computer and a controller.",
+  "Setup": [
+   "On a computer, follow docs/android.md on the project page: it builds the game's code from your exefs.",
+   "Its script installs the app over USB and copies the code and your game files (about 7 GB) to the phone.",
+   "Connect a controller, then press Start."
+  ]
+ },
+ {
+  "Id": "mhgu",
+  "Repo": "khorne-hub/gu-native",
+  "Needs": "The exefs and romfs folders from your own copy of Monster Hunter Generations Ultimate, with update 1.4.0 merged in (about 12 GB, and 2 GB more while it builds). No PC needed after that. Touch controls.",
+  "Setup": [
+   "Copy the exefs and romfs folders into one folder on the phone (not inside Android/data).",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Tap \"Give permission and choose folder\", then \"Use this folder\".",
+   "Tap \"Build on this phone\", then \"Build\". It took 30 minutes on a Galaxy S25 Ultra, once.",
+   "Keep the phone charging and the app open while it works.",
+   "Press Play."
+  ]
+ },
+ {
+  "Id": "totk",
+  "Repo": "mamcjr/TOTKDroid",
+  "Needs": "Early version. The exefs and romfs folders from your own copy of Tears of the Kingdom, with update 1.4.3 applied. Touch controls. Tested on a Snapdragon 8 Elite.",
+  "Setup": [
+   "Copy the exefs and romfs folders to the phone.",
+   "Press Install here, then Start. Give the app access to all files before you import: without it the copy can take hours.",
+   "Import your files in the app, then start the game.",
+   "Updates install over the old version. Uninstalling deletes your saves."
+  ]
+ },
+ {
+  "Id": "botw",
+  "Repo": "mamcjr/BOTWRecompAndroid",
+  "Needs": "Early version. The exefs and romfs folders from your own copy of Breath of the Wild (1.0.0, 1.6.0, 1.8.2 or 1.9.0). Touch controls.",
+  "Setup": [
+   "Copy the exefs and romfs folders into one folder on the phone (not inside Android/data).",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "In Game Files, pick Native or Recompiled as the game code. Recompiled builds the game on the phone first.",
+   "Pick \"Use them in place\" to save about 16 GB, or \"Copy them\", and select your folder."
+  ]
+ },
+ {
+  "Id": "smo",
+  "Repo": "Deez-coder/SMO-android-port",
+  "Needs": "Your own Super Mario Odyssey 1.0.0 as .nsp or .xci (no update) and the prod.keys from your own Switch. About 8 GB free. No PC needed. Touch controls. Tested on a Galaxy S24 Ultra.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "On the Game tab, tap \"Import prod.keys\", then \"Import from NSP / XCI\".",
+   "Tap Play. The first start takes a few minutes.",
+   "Updates install over the old version. Uninstalling deletes your save."
+  ]
+ },
+ {
+  "Id": "pkla",
+  "Repo": "simipoB/Arceus-Native-Android",
+  "Needs": "Your own copy of Pokémon Legends: Arceus and its 1.1.1 update, as .nsp or .xci, and the prod.keys from your own Switch. About 1 GB free on top of the game files. No PC needed. Touch controls.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Tap \"Choose game files\" and pick the game and the update together.",
+   "Tap \"Choose keys\" and pick prod.keys.",
+   "Tap \"Set up the game\". Keep the phone charging and the app open while it works."
+  ]
+ },
+ {
+  "Id": "pkswsh",
+  "Repo": "simipoB/Galar-Native-Android",
+  "Needs": "Your own copy of Pokémon Sword or Shield and its 1.3.2 update, as .nsp or .xci, and the prod.keys from your own Switch. About 15 GB free for each game. No PC needed. Touch controls. Setting it up can take long.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Tap \"Choose game files\" and pick the game and the update together.",
+   "Tap \"Choose keys\" and pick prod.keys.",
+   "Tap \"Set up the game\". Keep the phone charging and the app open while it works."
+  ]
+ },
+ {
+  "Id": "karpur",
+  "Repo": "simipoB/Paldea-Native-Android",
+  "Needs": "Your own copy of Pokémon Scarlet or Violet and its 4.0.0 update, as .nsp or .xci, and the prod.keys from your own Switch. About 11 GB free for each game, and up to 12 GB more during setup on Exynos phones. No PC needed. Touch controls.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Tap \"Choose game files\" and pick the game and the update together.",
+   "Tap \"Choose keys\" and pick prod.keys.",
+   "Tap \"Set up the game\". Keep the phone charging and the app open while it works."
+  ]
+ },
+ {
+  "Id": "pklgpe",
+  "Repo": "teton-dev/Cerulean",
+  "Needs": "Your own Let's Go, Pikachu! or Eevee! 1.0.0 as an extracted exefs and romfs folder, .xci or .nsp; the last two also need the prod.keys from your own Switch. About 8 GB free. No PC needed. Touch controls. Pikachu is the better tested one.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Choose your extracted folder, or your game file and keys.",
+   "The app builds the game on the phone. From a folder this took about 25 minutes; the project hasn't tested .xci and .nsp on a phone yet.",
+   "Keep the phone charging and the app open while it works."
+  ]
+ },
+ {
+  "Id": "pokopia",
+  "Repo": "Dittobyte/Recompia",
+  "Needs": "Early version. Your own decrypted Pokémon Pokopia with update 2.0.1a or 3.0.0, as folders or a complete .nup. About 17 GB free on top of that. No PC needed. Touch controls.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start. Press \"Get started\" and allow storage access.",
+   "\"Start building\" makes the game: about 45 minutes, once.",
+   "\"Translate on this phone\" converts the graphics: about 1.5 to 2 hours, once. Both steps can be paused.",
+   "Keep the phone charging and the app open while it works."
+  ]
+ },
+ {
+  "Id": "longshot",
+  "Repo": "steinpdh/ocarina-native",
+  "Needs": "Early version. Your own Switch 2 copy of Ocarina of Time 1.1.1 as a .nup (about 26 GB), and 8 GB free on top. Touch controls. Made for one Snapdragon handheld, so other phones are a gamble.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Choose your .nup file and let the app prepare the game. Keep the phone charging and the app open while it works."
+  ],
+  "Snapdragon": true
+ },
+ {
+  "Id": "dread",
+  "Repo": "xg-hinata/ZDR-Android",
+  "Needs": "Early version. Your own Metroid Dread 1.0.0 as .nsp or .xci (not an updated copy) and the prod.keys from your own Switch. No PC needed. A controller is the safer choice.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick your game file and keys, then tap Prepare (under a minute).",
+   "Tap Play. Leave the game file where it is: the app plays from it."
+  ]
+ },
+ {
+  "Id": "sm3dw",
+  "Repo": "gminustwo/3dnew-world",
+  "Needs": "Experiment. Your own Super Mario 3D World + Bowser's Fury 1.0.0 or 1.2.2, as exefs and romfs folders or a .nup, a computer once, and a controller (no touch controls).",
+  "Setup": [
+   "On the PC, download the same version from the project page and set the game up in it.",
+   "There, go to Settings > Prelaunch > Build for Android.",
+   "Press Install here, then Start once.",
+   "Connect the phone over USB and copy the folder it made into Android/data/io.github.sm3dwrecomp/files.",
+   "Start the app again. The first start takes a few minutes. After an update, build and copy again."
+  ]
+ },
+ {
+  "Id": "acnh",
+  "Name": "Animal Crossing: New Horizons",
+  "Short": "ACNH",
+  "Repo": "Nycolazs/ProjectDodo",
+  "Accent": "#4FA77A",
+  "Accent2": "#F2D06B",
+  "Platform": "Switch",
+  "Needs": "Early version. The exefs and romfs folders from your own copy with update 3.0.3 (about 11 GB), and 15 GB free. No PC needed after that. Touch controls.",
+  "Setup": [
+   "Copy the exefs and romfs folders into one folder on the phone (not inside Android/data).",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Tap \"Choose the game folder\" and pick it.",
+   "On \"Prepare the game\", tap Start. It takes an hour or more, once, and goes on where it stopped.",
+   "Keep the phone charging and the app open while it works.",
+   "Tap Play."
+  ],
+  "Snapdragon": true
+ },
+ {
+  "Id": "bayo3",
+  "Name": "Bayonetta 3",
+  "Short": "BAYO3",
+  "Repo": "aoxzh/bayo3-recomp",
+  "Accent": "#5A2B6E",
+  "Accent2": "#D9A441",
+  "Platform": "Switch",
+  "Needs": "Early version. The exefs and romfs folders from your own Bayonetta 3 with update 1.2.0. No PC needed after that. Touch controls.",
+  "Setup": [
+   "Press Install here, then Start once.",
+   "Copy your exefs and romfs folders into the \"Bayonetta 3\" folder on the phone's storage, in the subfolder the project's guide names.",
+   "Tap \"SET UP\". The phone builds the game in 30 to 60 minutes. Keep the phone charging and the app open while it works.",
+   "After an update, tap \"SET UP\" again."
+  ]
+ },
+ {
+  "Id": "dsr",
+  "Name": "Dark Souls: Remastered",
+  "Short": "DSR",
+  "Repo": "kvse/dsr-native",
+  "Accent": "#3A3A3A",
+  "Accent2": "#D9722E",
+  "Platform": "Switch",
+  "Needs": "Your own Dark Souls: Remastered 1.0.0 (update 1.0.3 is optional) as .nsp or .xci, and the prod.keys from your own Switch. No PC needed. Touch controls. Experimental on Exynos phones.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick where the game goes. \"Select folder\" is the safe choice: the system folder is deleted with the app, saves included.",
+   "Tap \"Select nsp/xci\" and pick the game, the update if you have it, and prod.keys.",
+   "Wait until it's extracted, then play."
+  ]
+ },
+ {
+  "Id": "d2r",
+  "Name": "Diablo II: Resurrected",
+  "Short": "D2R",
+  "Repo": "jhaizhou-ops/d2r-mobile",
+  "Accent": "#6E1F1A",
+  "Accent2": "#D98A3A",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy of Diablo II: Resurrected with update 1.0.34.0, and a computer once. Touch controls, no multiplayer.",
+  "Setup": [
+   "On a computer, download the project's source and run dm/tools/d2rm_android.py on your game files, as its guide says. It makes an import pack.",
+   "Copy the pack to the phone.",
+   "Press Install here, then Start, and import the pack."
+  ]
+ },
+ {
+  "Id": "d3",
+  "Name": "Diablo III: Eternal Collection",
+  "Short": "D3",
+  "Repo": "Desm0nt/diablo3-port",
+  "Accent": "#7A1E1E",
+  "Accent2": "#E0A03C",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy of Diablo III with update v1441792 (2.7.7), the prod.keys from your own Switch, and a PC once. About 20 GB free on the PC and 17 GB on the phone. Touch controls, offline only. One person reports a crash at the start on an Exynos 2400.",
+  "Setup": [
+   "On the PC, download the source code from the project page and put your game files, the update and prod.keys in its \"put-game-files-here\" folder.",
+   "Run setup.bat (setup.sh on Linux or Mac). On an Exynos phone, also make the astc textures if it offers them.",
+   "Copy the work/Diablo3Mobile folder it makes to the phone's Download folder.",
+   "Press Install here, then Start, and allow file access when it asks."
+  ]
+ },
+ {
+  "Id": "dos2",
+  "Name": "Divinity: Original Sin 2",
+  "Short": "DOS2",
+  "Repo": "Desm0nt/divinity-original-sin-2-port",
+  "Accent": "#3B5E8C",
+  "Accent2": "#D9B25A",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy of Divinity: Original Sin 2 with update v786432, the prod.keys from your own Switch, and a PC once. Early version. Touch controls, offline only. Only tested on a Snapdragon phone.",
+  "Setup": [
+   "On the PC, download the source code from the project page and put your game files, the update and prod.keys in its \"put-game-files-here\" folder.",
+   "Run setup.bat (setup.sh on Linux or Mac). On an Exynos phone, also make the astc textures if it offers them.",
+   "Copy the work/DivinityOriginalSin2Mobile folder it makes to the phone's Download folder.",
+   "Press Install here, then Start, and allow file access when it asks."
+  ]
+ },
+ {
+  "Id": "doom2016",
+  "Name": "DOOM (2016)",
+  "Short": "DOOM",
+  "Repo": "Desm0nt/doom-port",
+  "Accent": "#8C2A1C",
+  "Accent2": "#E57A2E",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy of DOOM with update v262144, the prod.keys from your own Switch, and a PC once. Early version. Touch controls, offline only. Only tested on Snapdragon phones.",
+  "Setup": [
+   "On the PC, download the source code from the project page and put your game files, the update and prod.keys in its \"put-game-files-here\" folder.",
+   "Run setup.bat (setup.sh on Linux or Mac). On an Exynos phone, also make the astc textures if it offers them.",
+   "Copy the work/DOOM Mobile folder it makes to the phone's Download folder.",
+   "Press Install here, then Start, and allow file access when it asks."
+  ]
+ },
+ {
+  "Id": "doometernal",
+  "Name": "DOOM Eternal",
+  "Short": "ETRNL",
+  "Repo": "Desm0nt/doom-eternal-port",
+  "Accent": "#5E1F2E",
+  "Accent2": "#E5532E",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy of DOOM Eternal with update v983040, the prod.keys from your own Switch, and a PC once. Early version. About 70 GB free on the PC and 37 GB on the phone. Touch controls, offline only. The maker doesn't promise that it starts on an Exynos phone.",
+  "Setup": [
+   "On the PC, download the source code from the project page and put your game files, the update and prod.keys in its \"put-game-files-here\" folder.",
+   "Run setup.bat (setup.sh on Linux or Mac). On an Exynos phone, also make the astc textures if it offers them.",
+   "Copy the DOOM Eternal Mobile folder it makes to the phone's Download folder.",
+   "Press Install here, then Start, and allow file access when it asks."
+  ]
+ },
+ {
+  "Id": "torchlight2",
+  "Name": "Torchlight II",
+  "Short": "TL2",
+  "Repo": "Desm0nt/torchlight2-port",
+  "Accent": "#2F6E8C",
+  "Accent2": "#E8A23C",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy of Torchlight II with update v327680, the prod.keys from your own Switch, and a PC once. Early version. Touch controls, offline only. Only tested on a Snapdragon phone.",
+  "Setup": [
+   "On the PC, download the source code from the project page and put your game files, the update and prod.keys in its \"put-game-files-here\" folder.",
+   "Run setup.bat (setup.sh on Linux or Mac). On an Exynos phone, also make the astc textures if it offers them.",
+   "Copy the work/Torchlight2Mobile folder it makes to the phone's Download folder.",
+   "Press Install here, then Start, and allow file access when it asks."
+  ]
+ },
+ {
+  "Id": "poe",
+  "Name": "Pillars of Eternity: Complete Edition",
+  "Short": "POE",
+  "Repo": "Desm0nt/pillars-of-eternity-port",
+  "Accent": "#2E5E4E",
+  "Accent2": "#C9A85A",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy of Pillars of Eternity with update v393216 (2.60.00), the prod.keys from your own Switch, and a PC once. Early version. The PC must run Windows. Touch controls, offline only. Only tested on Snapdragon phones.",
+  "Setup": [
+   "On the PC, download the source code from the project page and put your game files, the update and prod.keys in its \"put-game-files-here\" folder.",
+   "Run setup.bat (setup.sh on Linux or Mac). On an Exynos phone, also make the astc textures if it offers them.",
+   "Copy the work/PillarsOfEternityMobile folder it makes to the phone's Download folder.",
+   "Press Install here, then Start, and allow file access when it asks."
+  ]
+ },
+ {
+  "Id": "eldenring",
+  "Name": "Elden Ring: Tarnished Edition",
+  "Short": "ELDEN",
+  "Repo": "0xm3trix/elden-native",
+  "Accent": "#4A4326",
+  "Accent2": "#E0C25A",
+  "Platform": "Switch 2",
+  "Needs": "Early version. Your own Switch 2 copy 1.0.1 as a .nup (about 44 GB), and a lot of free space on top. No PC needed. Touch controls. Most of the speed work so far is for Snapdragon phones.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Tap \"Switch 2\", then \"Add game\", and pick your .nup file.",
+   "Tap Prepare, then \"Launch Game\". Leave the .nup where it is: the app keeps reading from it."
+  ]
+ },
+ {
+  "Id": "fastfusion",
+  "Name": "FAST Fusion",
+  "Short": "FAST",
+  "Repo": "hcc35980-ai/FASTFusion-Recomp",
+  "Accent": "#1F6FB5",
+  "Accent2": "#F25C2E",
+  "Platform": "Switch 2",
+  "Needs": "Early version. Your own FAST Fusion 1.4 and a Windows PC once. Touch and tilt controls.",
+  "Setup": [
+   "On the PC, download the Windows launcher from the project page and set your copy up until it says \"Game files ready\".",
+   "There, open Play > \"Build for Android\" > \"Build game pack\".",
+   "Copy the game pack to the phone.",
+   "Press Install here, then Start, and choose the game pack."
+  ]
+ },
+ {
+  "Id": "mhrise",
+  "Name": "Monster Hunter Rise",
+  "Short": "MHR",
+  "Repo": "klark231/mhrise-recomp",
+  "Accent": "#B5382E",
+  "Accent2": "#3FA08C",
+  "Platform": "Switch",
+  "Needs": "The ExeFS and RomFS folders from your own Monster Hunter Rise with update 16.0.1 (16.0.2 doesn't work). Sunbreak and other DLC are optional. No PC needed after that. Touch controls.",
+  "Setup": [
+   "Copy your extracted ExeFS and RomFS folders to the phone.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick the folder and tap \"Use this folder\". The app says what's missing.",
+   "Pick a folder for your saves, then tap \"Start game\".",
+   "Each DLC goes in its own folder, with its title ID in the folder's name."
+  ]
+ },
+ {
+  "Id": "mhs2",
+  "Name": "Monster Hunter Stories 2: Wings of Ruin",
+  "Short": "MHS2",
+  "Repo": "klark231/mhs2-recomp",
+  "Accent": "#2F8C7A",
+  "Accent2": "#E8B24A",
+  "Platform": "Switch",
+  "Needs": "Early version. The ExeFS and RomFS folders from your own Monster Hunter Stories 2 with the same update applied to both (1.5.2 is tested). No PC needed after that. Touch controls.",
+  "Setup": [
+   "Copy your extracted ExeFS and RomFS folders to the phone.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick your game folder. On the first start it can build the graphics in advance: let it."
+  ]
+ },
+ {
+  "Id": "ge3",
+  "Name": "God Eater 3",
+  "Short": "GE3",
+  "Repo": "klark231/ge3-recomp",
+  "Accent": "#8C2E3B",
+  "Accent2": "#D9C08C",
+  "Platform": "Switch",
+  "Needs": "Early version. The ExeFS and RomFS folders from your own God Eater 3 with its update applied. No PC needed after that. Touch controls.",
+  "Setup": [
+   "Copy your extracted ExeFS and RomFS folders to the phone.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick both folders on the start screen."
+  ]
+ },
+ {
+  "Id": "re6",
+  "Name": "Resident Evil 6",
+  "Short": "RE6",
+  "Repo": "MithrandirTheBrave/re6-recomp",
+  "Accent": "#4A2222",
+  "Accent2": "#A8B0B8",
+  "Platform": "Switch",
+  "Needs": "Early version. The ExeFS and RomFS folders from your own Resident Evil 6, 1.0.0 or 1.0.2. About 19 GB free. No PC needed after that. Touch controls.",
+  "Setup": [
+   "Copy your extracted ExeFS and RomFS folders to the phone.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick the game folder, a folder for saves, and a graphics driver (start with the phone's own)."
+  ]
+ },
+ {
+  "Id": "diva",
+  "Name": "Hatsune Miku: Project DIVA Mega Mix",
+  "Short": "DIVA",
+  "Repo": "RE4LeonMeow/DivaMixPlus",
+  "Accent": "#2AA8A8",
+  "Accent2": "#E85A9B",
+  "Platform": "Switch",
+  "Needs": "Your own US copy of Mega Mix, its 1.0.6 update and the prod.keys from your own Switch. About 16 GB free. No PC needed. Touch controls, with a split layout for folding phones.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick the game, the update and your keys. The app builds the game on the phone.",
+   "To tap notes on the screen, change \"Input at launch\" and turn on Tap Play in the game."
+  ]
+ },
+ {
+  "Id": "nier",
+  "Name": "NieR:Automata The End of YoRHa Edition",
+  "Short": "NIER",
+  "Repo": "Brandon04Gonzalez/nier-android",
+  "Accent": "#4B4A42",
+  "Accent2": "#D6CFB4",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy as .nsp or .xci, its 1.0.3 update and the prod.keys from your own Switch. About 15 GB free. No PC needed. Touch controls. The maker has stopped working on it.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Choose the game, the update and your keys, then tap \"Prepare the game\". Keep the app open.",
+   "You can delete the game files afterwards."
+  ]
+ },
+ {
+  "Id": "ninesols",
+  "Name": "Nine Sols",
+  "Short": "9SOLS",
+  "Repo": "nydal91/ninesolsrecomp",
+  "Accent": "#B5402E",
+  "Accent2": "#2FA39A",
+  "Platform": "Switch",
+  "Needs": "Early version. The decrypted exefs and romfs folders from your own copy of Nine Sols. No PC needed after that. Touch controls.",
+  "Setup": [
+   "Copy the exefs and romfs folders into one folder on the phone (not inside Android/data).",
+   "Close other apps: building the game takes a lot of memory.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Choose your files and let the app build the game. Keep the phone charging and the app open while it works."
+  ]
+ },
+ {
+  "Id": "p3r",
+  "Name": "Persona 3 Reload",
+  "Short": "P3R",
+  "Repo": "ducvd89/p3r-android",
+  "Accent": "#1E5FA8",
+  "Accent2": "#5AC8F0",
+  "Platform": "Switch 2",
+  "Needs": "Early version. Your own Switch 2 copy of Persona 3 Reload with update v262144, as a .nup. No PC needed. Touch controls.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick your .nup file and let the Prepare step finish. The first time takes a while.",
+   "Leave \"Free unused buffer images\" on."
+  ],
+  "Snapdragon": true
+ },
+ {
+  "Id": "p4g",
+  "Name": "Persona 4 Golden",
+  "Short": "P4G",
+  "Repo": "nxdevxz/p4g-android",
+  "Accent": "#E0B52A",
+  "Accent2": "#3A3A3A",
+  "Platform": "Switch",
+  "Needs": "Early version. Your own Persona 4 Golden as .nsp or .xci (update 1.0.1 or 1.0.2 is optional) and the prod.keys from your own Switch. No PC needed. Touch controls.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick the game, your keys, and the update if you have it.",
+   "Choose \"Install in Android/data\" for the smoothest play, tap Prepare, then Play.",
+   "Save in the game before you quit."
+  ]
+ },
+ {
+  "Id": "p4au",
+  "Name": "Persona 4 Arena Ultimax",
+  "Short": "P4AU",
+  "Repo": "Brandon04Gonzalez/p4au-android",
+  "Accent": "#E08A1E",
+  "Accent2": "#C22E2E",
+  "Platform": "Switch",
+  "Needs": "Your own Persona 4 Arena Ultimax 1.0.0 as .nsp or .xci and the prod.keys from your own Switch. About 16 GB free. No PC needed. Touch controls, no online play. The maker has stopped working on it.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Choose the game file and your keys, then tap \"Prepare & Play\".",
+   "Leave the game file where it is: the app plays from it."
+  ]
+ },
+ {
+  "Id": "p5r",
+  "Name": "Persona 5 Royal",
+  "Short": "P5R",
+  "Repo": "Chakeyy/p5r-android",
+  "Accent": "#C21E1E",
+  "Accent2": "#1C1C1C",
+  "Platform": "Switch",
+  "Needs": "Your own Persona 5 Royal 1.0.0 as .nsp or .xci (the 1.0.2 update doesn't work) and the prod.keys from your own Switch. About 18 GB free. No PC needed. Touch controls.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "On the PLAY tab, pick your Game File and Keys, then tap \"Prepare Game\" (about 2 minutes).",
+   "Tap Play. Leave the game file where it is: the app plays from it.",
+   "If it's slow, turn down Crowd Density."
+  ]
+ },
+ {
+  "Id": "smrpg",
+  "Name": "Super Mario RPG",
+  "Short": "SMRPG",
+  "Repo": "ElKiro1311/smrpg-recompiled-android",
+  "Accent": "#D9402E",
+  "Accent2": "#4F8FD9",
+  "Platform": "Switch",
+  "Needs": "Early version. The exefs and romfs folders from your own Super Mario RPG (Switch) 1.0.0, without updates. About 10 GB free. No PC needed after that. Touch controls.",
+  "Setup": [
+   "Copy the exefs and romfs folders into one folder on the phone (not inside Android/data).",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Choose your files and let the app build the game: about half an hour, once.",
+   "Keep the phone charging and the app open while it works."
+  ]
+ },
+ {
+  "Id": "ssbu",
+  "Name": "Super Smash Bros. Ultimate",
+  "Short": "SSBU",
+  "Repo": "hapqe/ssbu-recomp",
+  "Accent": "#B5282E",
+  "Accent2": "#F2C23A",
+  "Platform": "Switch",
+  "Needs": "Early version. Your own copy with update 13.0.4 or 13.0.5, the prod.keys from your own Switch, and a Mac or Linux computer once (Windows isn't enough). About 25 GB free. Touch controls.",
+  "Setup": [
+   "On a Mac or Linux computer, follow the project's Android guide. It makes a ZIP of about 1 GB with the game's code.",
+   "Copy the ZIP, your game files and keys to the phone.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Tap \"Set up from Switch files\", pick the game, the update and your keys, then \"Set up\".",
+   "Tap \"Import libraries (.zip)\" and pick the ZIP. A Snapdragon phone also needs a Turnip driver: \"Install a driver (.zip)\".",
+   "Start the game. The first time it prepares for 15 to 25 minutes."
+  ]
+ },
+ {
+  "Id": "tsukihime",
+  "Name": "Tsukihime: A Piece of Blue Glass Moon",
+  "Short": "TSUKI",
+  "Repo": "Broomstick-Girl-Magical-Amber/tsukire-pc-port",
+  "Accent": "#23386E",
+  "Accent2": "#C9D6F0",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy 1.0.0 as .nsp or .xci, without an update built in, and the prod.keys from your own Switch. About 26 GB free. No PC needed. Touch controls.",
+  "Setup": [
+   "Make a folder on the phone, for example Tsukihime, with your game file and prod.keys in it.",
+   "Press Install here, then Start, and tap \"Grant access\".",
+   "Tap \"Choose port folder\" and pick that folder.",
+   "Tap \"Recompile on the phone\", then Recompile: 10 to 20 minutes. Keep the phone charging and the app open while it works.",
+   "Tap Play."
+  ]
+ },
+ {
+  "Id": "umineko",
+  "Name": "Umineko: Symphony of Catbox and Dreams",
+  "Short": "UMI",
+  "Repo": "vVKamiVv/Open-Catbox-Project",
+  "Accent": "#7A2E4E",
+  "Accent2": "#D9B86A",
+  "Platform": "Switch",
+  "Needs": "Your own Switch copy of Umineko (Nekobako to Musou no Koukyoukyoku) as .nsp, .xci or .nup. The first two also need the prod.keys from your own Switch, and the Japanese version its 1.0.3 update. No PC needed. Touch controls.",
+  "Setup": [
+   "Copy those files to the phone, for example into Download.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Pick your game file and keys.",
+   "Choose English or Japanese. For English, the app downloads the fans' translation. Then press Play."
+  ]
+ },
+ {
+  "Id": "nfshpr",
+  "Name": "Need for Speed: Hot Pursuit Remastered",
+  "Short": "NFSHP",
+  "Repo": "andrlshk/nfshpr_nx2android",
+  "Accent": "#1F3F8C",
+  "Accent2": "#D92E2E",
+  "Platform": "Switch",
+  "Needs": "The RomFS folder from your own Switch copy, extracted on a PC. Touch controls. The project names Snapdragon and MediaTek phones; Exynos isn't mentioned.",
+  "Setup": [
+   "Copy the RomFS folder to Games/NFSHPR/RomFS on the phone's storage.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Start the game from the app."
+  ]
+ },
+ {
+  "Id": "bpr",
+  "Name": "Burnout Paradise Remastered",
+  "Short": "BPR",
+  "Repo": "andrlshk/bpr_nx2android",
+  "Accent": "#E0701E",
+  "Accent2": "#2E7AB5",
+  "Platform": "Switch",
+  "Needs": "The RomFS folder from your own Switch copy, extracted on a PC. Touch controls. The project names Snapdragon and MediaTek phones; Exynos isn't mentioned.",
+  "Setup": [
+   "Copy the RomFS folder to Games/BPR/RomFS on the phone's storage.",
+   "Press Install here, then Start, and allow file access when it asks.",
+   "Start the game from the app."
+  ]
  }
 ]
