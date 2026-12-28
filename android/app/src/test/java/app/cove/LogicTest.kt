@@ -39,5 +39,18 @@ class LogicTest {
     @Test fun layouts() {
         assertEquals(Shape.Tall, shapeOf(411f, 960f)); assertEquals(Shape.Cover, shapeOf(361f, 399f)); assertEquals(Shape.Wide, shapeOf(960f, 411f)); assertEquals(Shape.Cover, shapeOf(399f, 361f))
     }
+    @Test fun phoneGamesAreComplete() {
+        fun read(f: String) = java.io.File(f).readText().removePrefix("\uFEFF")
+        val l = org.json.JSONArray(read("src/main/assets/phone-games.json")).objects()
+        val known = org.json.JSONObject(read("../../games.json")).getJSONArray("Games").objects().map { it.str("Id") }
+        assertEquals(14, l.size)
+        assertEquals("an id is used twice", l.size, (l.map { it.str("Id") }.toSet() - known.toSet()).size)
+        l.forEach { g ->
+            listOf("Name", "Short", "Needs", "Platform").forEach { assertTrue("${g.str("Id")} $it", g.str(it).isNotEmpty()) }
+            assertTrue(Regex("[\\w.-]+/[\\w.-]+").matches(g.str("Repo")))
+            listOf("Accent", "Accent2").forEach { assertTrue(Regex("#[0-9A-F]{6}").matches(g.str(it))) }
+            assertTrue(g.getJSONArray("Setup").strings().let { s -> s.size >= 3 && s.all { it.isNotBlank() } })
+        }
+    }
     @Test fun plainNotes() = assertEquals("Hello\nnew\n• one two", plain("# Hello\r\n<b>new</b>\n- one [two](http://x)"))
 }

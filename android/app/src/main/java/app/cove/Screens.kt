@@ -52,7 +52,7 @@ class Entry(val key: String, val name: String, val pkg: String, val game: Game?,
 fun entries(c: Cove): List<Entry> =
     c.here.keys.mapNotNull { id -> c.game(id)?.let { Entry(id, it.name, c.pkg(id)!!, it, null) } } + c.phoneGames.map { Entry(it.pkg, it.name, it.pkg, null, it) }
 /** favourites first, then the last played */
-fun recent(c: Cove): List<Entry> = entries(c).sortedWith(compareByDescending<Entry> { it.key in c.stars }.thenByDescending { c.last[it.key]?.toLongOrNull() ?: 0 }.thenBy { it.name })
+fun recent(c: Cove): List<Entry> = entries(c).sortedWith(compareByDescending<Entry> { it.key in c.stars }.thenByDescending { c.last[it.key]?.toLongOrNull() ?: 0L }.thenBy { it.name })
 
 @Composable
 private fun EntryFace(e: Entry, size: Dp) {
@@ -91,7 +91,7 @@ private fun GameTile(g: Game) {
         when {
             p != null -> Badge("${(p * 100).toInt()}%", t.accent, t.onAccent)
             g.id in c.installing -> Badge("INSTALLING", t.accent, t.onAccent)
-            c.updates[g.id] == true -> Badge("UPDATE", Color(0xFF4FA8FF), Color(0xFF07111E))
+            c.update(g.id) -> Badge("UPDATE", Color(0xFF4FA8FF), Color(0xFF07111E))
             else -> Corner(shortConsole(g.platform), consoleColour(g.platform))
         }
     }, { c.page = g }) { Face(g, it) }
@@ -206,7 +206,7 @@ private fun JumpBack(e: Entry) {
 fun HomeScreen() {
     val ui = LocalUi.current; val c = ui.cove; val t = ui.t
     val list = recent(c); val pcGames = c.pcState?.games.orEmpty()
-    val back = list.filter { it.key in c.last }.maxByOrNull { c.last[it.key]?.toLongOrNull() ?: 0 } ?: list.firstOrNull()
+    val back = list.filter { it.key in c.last }.maxByOrNull { c.last[it.key]?.toLongOrNull() ?: 0L } ?: list.firstOrNull()
     val busy = (c.downloads.keys + c.installing.keys).filter { it !in c.here }.mapNotNull { c.game(it) }
     val cols = if (ui.shape == Shape.Cover) 3 else 4
     LazyVerticalGrid(cells(ui.shape), Modifier.fillMaxSize(), contentPadding = PaddingValues(ui.pad), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -282,7 +282,7 @@ fun GamePage(g: Game) {
                 g.id in c.installing -> { Words("Installing...", 14.sp, weight = FontWeight.SemiBold); LinearProgressIndicator(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape), color = t.accent, trackColor = t.raised) }
                 pkg != null -> {
                     Btn("Start", Modifier.fillMaxWidth(), main = true) { c.play(g.id, pkg, g.name) }
-                    if (c.updates[g.id] == true) Btn("Update" + (build?.let { " to ${it.version}" } ?: ""), Modifier.fillMaxWidth()) { c.install(g) }
+                    if (c.update(g.id)) Btn("Update" + (build?.let { " to ${it.version}" } ?: ""), Modifier.fillMaxWidth()) { c.install(g) }
                 }
                 build != null -> Btn("Install  (${size(build!!.asset.size)})", Modifier.fillMaxWidth(), main = true) { c.install(g) }
                 !asked -> Muted("Looking for the newest version...")
@@ -298,7 +298,13 @@ fun GamePage(g: Game) {
             if (g.needs.isNotEmpty()) Panel {
                 Words("What you need", weight = FontWeight.Bold)
                 Muted(g.needs, Modifier.padding(top = 4.dp), 14.sp)
-                if (g.android && !g.needs.startsWith("Nothing")) Muted("Written for the PC version: on the phone, copy your game file over first and pick it when the game asks.", Modifier.padding(top = 8.dp))
+                if (g.android && g.setup.isEmpty() && !g.needs.startsWith("Nothing")) Muted("Written for the PC version: on the phone, copy your game file over first and pick it when the game asks.", Modifier.padding(top = 8.dp))
+            }
+            if (g.setup.isNotEmpty()) Panel {
+                Words("How to set it up", weight = FontWeight.Bold)
+                g.setup.forEachIndexed { i, s ->
+                    Row(Modifier.padding(top = 8.dp)) { Words("${i + 1}", 14.sp, t.accent, FontWeight.Bold, Modifier.width(22.dp)); Muted(s, size = 14.sp) }
+                }
             }
             build?.let { b ->
                 Panel {
@@ -324,7 +330,7 @@ fun GamePage(g: Game) {
         head(); if (ui.shape == Shape.Cover) name(64.dp); actions(); info()
     }
     if (remove) AlertDialog({ remove = false }, { TextButton({ remove = false; c.uninstall(g.id) }) { Text("Uninstall") } }, dismissButton = { TextButton({ remove = false }) { Text("Keep") } },
-        title = { Text("Uninstall ${g.name}?") }, text = { Text("Its saves on this phone go with it.") })
+        title = { Text("Uninstall ${g.name}?") }, text = { val o = c.together(g.id).filter { it != g.id }.mapNotNull { c.game(it)?.name }; Text("Its saves on this phone go with it." + if (o.isEmpty()) "" else " So does the rest of the same app: ${o.joinToString(", ")}.") })
 }
 private fun size(b: Long) = if (b >= 1_000_000_000) "%.1f GB".format(b / 1e9) else "${(b / 1_000_000).coerceAtLeast(1)} MB"
 /** release notes without their markdown */
@@ -484,7 +490,7 @@ fun SettingsScreen() {
         }
         Section("Cover screen")
         Muted("PC controls: on the phone, open Settings > Cover screen > Widgets and add Cove. For all of Cove on the cover screen, add it in Good Lock's MultiStar.", size = 14.sp)
-        Muted("Cove 3.0.0 for Android", Modifier.padding(top = 8.dp))
+        Muted("Cove 3.1.0 for Android", Modifier.padding(top = 8.dp))
     }
     if (forget) AlertDialog({ forget = false }, { TextButton({ forget = false; c.withFriends("Your friend code is deleted.") { forget() } }) { Text("Delete") } }, dismissButton = { TextButton({ forget = false }) { Text("Keep") } },
         title = { Text("Delete your friend code?") }, text = { Text("Your friends lose you from their list, and you can't get this code back.") })

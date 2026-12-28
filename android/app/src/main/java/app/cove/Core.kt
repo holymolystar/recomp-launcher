@@ -10,10 +10,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
-/** A game from the launcher's games.json. */
+/** A game from the launcher's games.json, or from phone-games.json (only for the phone; those have `setup` steps). */
 data class Game(
     val id: String, val name: String, val short: String, val repo: String, val needs: String, val platform: String,
     val c1: Color, val c2: Color, val rank: Int, val android: Boolean,
+    val setup: List<String> = emptyList(),
 )
 
 fun hex(s: String): Color = try { Color(android.graphics.Color.parseColor(s)) } catch (_: Exception) { Color(0xFF3A4A5A) }
@@ -28,11 +29,12 @@ fun loadGames(c: Context): List<Game> {
     val on = JSONArray(read("android.json")).strings().toSet()
     val root = JSONObject(read("games.json"))
     val order = root.optJSONArray("Order")?.strings().orEmpty().withIndex().associate { it.value to it.index }
-    return root.getJSONArray("Games").objects().map {
+    fun game(it: JSONObject, android: Boolean): Game {
         val id = it.str("Id")
-        Game(id, it.str("Name"), it.str("Short"), it.str("Repo"), it.str("Needs"), it.str("Platform"),
-            hex(it.str("Accent")), hex(it.str("Accent2")), order[id] ?: 9999, id in on)
-    }.sortedWith(compareBy({ it.rank }, { it.name }))
+        return Game(id, it.str("Name"), it.str("Short"), it.str("Repo"), it.str("Needs"), it.str("Platform"),
+            hex(it.str("Accent")), hex(it.str("Accent2")), order[id] ?: 9999, android, it.optJSONArray("Setup")?.strings().orEmpty())
+    }
+    return (root.getJSONArray("Games").objects().map { game(it, it.str("Id") in on) } + JSONArray(read("phone-games.json")).objects().map { game(it, true) }).sortedWith(compareBy({ it.rank }, { it.name }))
 }
 
 /** The launcher's themes (rust/src/theme.rs). */
@@ -81,7 +83,7 @@ fun shortConsole(p: String) = when (p) {
 }
 fun consoleColour(p: String) = hex(when (p) {
     "Switch 2" -> "#e8453c"; "Switch" -> "#e60012"; "Wii U" -> "#1aa0d8"; "Wii" -> "#6f869c"; "GameCube" -> "#5a4fa0"
-    "N64" -> "#2f8f4e"; "SNES" -> "#6b5fb0"; "NES" -> "#b23a3a"; "NDS" -> "#4a5a6a"; "GBA" -> "#4b3fa8"; "GBC" -> "#a87510"
+    "N64" -> "#2f8f4e"; "SNES" -> "#6b5fb0"; "NES" -> "#b23a3a"; "3DS", "NDS" -> "#4a5a6a"; "GBA" -> "#4b3fa8"; "GBC" -> "#a87510"
     "Game Boy" -> "#69732c"; "PS4", "PS3", "PS2", "PS1", "PSP" -> "#1f3f8f"; "Xbox Series", "Xbox 360", "Xbox" -> "#2a7a2a"
     else -> "#3a4a5a"
 })

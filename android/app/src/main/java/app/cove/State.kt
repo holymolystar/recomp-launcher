@@ -62,8 +62,12 @@ class Cove(private val app: Application) {
         here.putAll(store.map("installed"))
         store.map("downloads").forEach { (id, v) -> watch(id, v) }
     }
-    fun pkg(id: String) = here[id]?.substringBefore('\n')
-    fun version(id: String) = here[id]?.split('\n')?.getOrNull(2).orEmpty()
+    /** the games that come in the same app (Pokémon and Fire Emblem in 3comp, both Pikmins), this one included */
+    fun together(id: String): List<String> = game(id)?.let { g -> games.filter { it.android && it.repo == g.repo }.map { it.id } }?.ifEmpty { null } ?: listOf(id)
+    private fun entry(id: String) = here[id] ?: together(id).firstNotNullOfOrNull { here[it] }
+    fun update(id: String) = together(id).any { updates[it] == true }
+    fun pkg(id: String) = entry(id)?.substringBefore('\n')
+    fun version(id: String) = entry(id)?.split('\n')?.getOrNull(2).orEmpty()
     private fun present(pkg: String) = runCatching { app.packageManager.getPackageInfo(pkg, 0) }.isSuccess
 
     /** when Cove comes to the front: what's still installed, the phone's games, updates */
@@ -96,6 +100,7 @@ class Cove(private val app: Application) {
 
     fun install(g: Game) {
         if (g.id in downloads || g.id in installing) return
+        together(g.id).find { it in downloads || it in installing }?.let { return say("${g.name} comes in the same app as ${game(it)?.name}, which is being installed now.") }
         if (!app.packageManager.canRequestPackageInstalls()) {
             say("Allow Cove to install games, then come back and press Install again.")
             open(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}")))
@@ -135,12 +140,12 @@ class Cove(private val app: Application) {
     }
     fun installed(id: String, pkg: String) {
         val v = store.map("downloads")[id]?.split('\n')
-        here[id] = listOf(pkg, v?.getOrNull(2).orEmpty(), v?.getOrNull(3).orEmpty()).joinToString("\n")
+        val e = listOf(pkg, v?.getOrNull(2).orEmpty(), v?.getOrNull(3).orEmpty()).joinToString("\n")
+        (together(id).filter { it in here } + id).forEach { here[it] = e; updates.remove(it) }
         store.put("installed", here)
-        updates.remove(id)
         stopped(id, "${game(id)?.name} is ready to play.")
     }
-    fun removed(id: String) { here.remove(id); updates.remove(id); store.put("installed", here); say("${game(id)?.name} is uninstalled.") }
+    fun removed(id: String) { together(id).forEach { here.remove(it); updates.remove(it) }; store.put("installed", here); say("${game(id)?.name} is uninstalled.") }
     fun stopped(id: String, why: String?) {
         downloads.remove(id); installing.remove(id); watching.remove(id)
         store.put("downloads", store.map("downloads") - id)
@@ -151,6 +156,8 @@ class Cove(private val app: Application) {
 
     fun play(id: String, pkg: String, name: String) {
         val i = app.packageManager.getLaunchIntentForPackage(pkg) ?: return say("$name can't be started. Is it still installed?")
+        // the first start of a game whose app came with another one: it belongs on Home now
+        if (id !in here && game(id) != null) entry(id)?.let { here[id] = it; store.put("installed", here) }
         last = last + (id to System.currentTimeMillis().toString())
         store.put("last", last)
         open(i)

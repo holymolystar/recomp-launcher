@@ -1,0 +1,243 @@
+[
+ {
+  "Id": "oot3d",
+  "Name": "Ocarina of Time 3D",
+  "Short": "OOT3D",
+  "Repo": "OTPR26/Ocarina-ReTuned",
+  "Accent": "#2F7D4F",
+  "Accent2": "#E3C35A",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted Ocarina of Time 3D, USA or Europe, as .3ds or .cci. No PC needed.",
+  "Setup": [
+   "Copy your game file to the phone, for example into Download.",
+   "Press Install here, then Start.",
+   "Pick your game file when the app asks. It prepares the game on the phone, once; this can take a long time, so keep it charging.",
+   "Wait until the preparation has finished before you play."
+  ]
+ },
+ {
+  "Id": "mh3u",
+  "Name": "Monster Hunter 3 Ultimate",
+  "Short": "MH3U",
+  "Repo": "khorne-hub/3u-native",
+  "Accent": "#2C6E9E",
+  "Accent2": "#E0B04A",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted Monster Hunter 3 Ultimate, USA, as .3ds or .cci (the European copy isn't supported yet). About 3 GB free. No PC needed.",
+  "Setup": [
+   "Make a folder on the phone, for example MH3U (not inside Android/data), and put your game file in it.",
+   "Press Install here, then Start.",
+   "Tap \"Give permission and choose folder\", allow file access, find your folder and tap \"Use this folder\".",
+   "Tap \"Build on this phone\", then \"Build\". The first time it downloads about 100 MB of tools. This took about an hour and a half on a slow phone, once.",
+   "Keep the phone charging. It goes on with the screen off, and \"Go on\" continues a build that was cut off.",
+   "Press Play when it says the game code is ready."
+  ]
+ },
+ {
+  "Id": "mh4u",
+  "Name": "Monster Hunter 4 Ultimate",
+  "Short": "MH4U",
+  "Repo": "khorne-hub/4u-native",
+  "Accent": "#8A3B2E",
+  "Accent2": "#E8B84C",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted Monster Hunter 4 Ultimate, USA, as .3ds or .cci, and its 1.3.0 update as .cia. About 5 GB free. No PC needed.",
+  "Setup": [
+   "Make a folder on the phone, for example MH4U (not inside Android/data), and put your game file and the 1.3.0 update in it.",
+   "Press Install here, then Start.",
+   "Tap \"Give permission and choose folder\", allow file access, find your folder and tap \"Use this folder\".",
+   "Tap \"Build on this phone\", then \"Build\". The first time it downloads about 100 MB of tools. This took about an hour and a half on a Galaxy S25 Ultra that paused for heat, once.",
+   "Keep the phone charging. It goes on with the screen off, and \"Go on\" continues a build that was cut off.",
+   "Press Play when it says the game code is ready."
+  ]
+ },
+ {
+  "Id": "mhgen",
+  "Name": "Monster Hunter Generations",
+  "Short": "MHGEN",
+  "Repo": "khorne-hub/xx-native",
+  "Accent": "#3E7F6B",
+  "Accent2": "#E58A3C",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted Monster Hunter Generations, USA, as .3ds or .cci (no update needed). About 4 GB free. No PC needed. The app is called MHXX; it also plays the Japanese Monster Hunter XX with its 1.4 update.",
+  "Setup": [
+   "Make a folder on the phone, for example MHGEN (not inside Android/data), and put your game file in it.",
+   "Press Install here, then Start.",
+   "Tap \"Give permission and choose folder\", allow file access, find your folder and tap \"Use this folder\".",
+   "Tap \"Build on this phone\", then \"Build\". The first time it downloads about 100 MB of tools. This took about half an hour on a Galaxy S25 Ultra, once.",
+   "Keep the phone charging. It goes on with the screen off, and \"Go on\" continues a build that was cut off.",
+   "Press Play when it says the game code is ready."
+  ]
+ },
+ {
+  "Id": "pkxy",
+  "Name": "Pokémon X & Y",
+  "Short": "XY",
+  "Repo": "teton-dev/3comp",
+  "Accent": "#2E5FA8",
+  "Accent2": "#D8465A",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted copy of Pokémon X or Y, as .3ds, .cci or .cia; the USA release is the best tested. The game's size plus about 1 GB free. No PC needed.",
+  "Setup": [
+   "Copy your game file to the phone, for example into Download.",
+   "Press Install here, then Start. This is the 3comp app: one app for all the Pokémon and Fire Emblem 3DS games in Cove's list, so you install it once.",
+   "Add your game in 3comp and follow its steps: the game file, then its update and DLC if you have them.",
+   "Press \"Set Up\". It converts the game on the phone, usually in 5 to 20 minutes. Keep 3comp open and the phone charging.",
+   "Press Play. Next time, pick the game in 3comp's own list."
+  ]
+ },
+ {
+  "Id": "pkoras",
+  "Name": "Pokémon Omega Ruby & Alpha Sapphire",
+  "Short": "ORAS",
+  "Repo": "teton-dev/3comp",
+  "Accent": "#B8322E",
+  "Accent2": "#2F6FC0",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted copy of Pokémon Omega Ruby or Alpha Sapphire, as .3ds, .cci or .cia; the USA release is the best tested. The game's size plus about 1 GB free. No PC needed.",
+  "Setup": [
+   "Copy your game file to the phone, for example into Download.",
+   "Press Install here, then Start. This is the 3comp app: one app for all the Pokémon and Fire Emblem 3DS games in Cove's list, so you install it once.",
+   "Add your game in 3comp and follow its steps: the game file, then its update and DLC if you have them.",
+   "Press \"Set Up\". It converts the game on the phone, usually in 5 to 20 minutes. Keep 3comp open and the phone charging.",
+   "Press Play. Next time, pick the game in 3comp's own list."
+  ]
+ },
+ {
+  "Id": "pksm",
+  "Name": "Pokémon Sun & Moon",
+  "Short": "SM",
+  "Repo": "teton-dev/3comp",
+  "Accent": "#E8892B",
+  "Accent2": "#4A4FA3",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted copy of Pokémon Sun or Moon, as .3ds, .cci or .cia; the USA release is the best tested. The game's size plus about 1 GB free. No PC needed.",
+  "Setup": [
+   "Copy your game file to the phone, for example into Download.",
+   "Press Install here, then Start. This is the 3comp app: one app for all the Pokémon and Fire Emblem 3DS games in Cove's list, so you install it once.",
+   "Add your game in 3comp and follow its steps: the game file, then its update and DLC if you have them.",
+   "Press \"Set Up\". It converts the game on the phone, usually in 5 to 20 minutes. Keep 3comp open and the phone charging.",
+   "Press Play. Next time, pick the game in 3comp's own list."
+  ]
+ },
+ {
+  "Id": "pkusum",
+  "Name": "Pokémon Ultra Sun & Ultra Moon",
+  "Short": "USUM",
+  "Repo": "teton-dev/3comp",
+  "Accent": "#D9602A",
+  "Accent2": "#6B3FA0",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted copy of Pokémon Ultra Sun or Ultra Moon, as .3ds, .cci or .cia; the USA release is the best tested. The game's size plus about 1 GB free. No PC needed.",
+  "Setup": [
+   "Copy your game file to the phone, for example into Download.",
+   "Press Install here, then Start. This is the 3comp app: one app for all the Pokémon and Fire Emblem 3DS games in Cove's list, so you install it once.",
+   "Add your game in 3comp and follow its steps: the game file, then its update and DLC if you have them.",
+   "Press \"Set Up\". It converts the game on the phone, usually in 5 to 20 minutes. Keep 3comp open and the phone charging.",
+   "Press Play. Next time, pick the game in 3comp's own list."
+  ]
+ },
+ {
+  "Id": "feawakening",
+  "Name": "Fire Emblem Awakening",
+  "Short": "FEA",
+  "Repo": "teton-dev/3comp",
+  "Accent": "#28477F",
+  "Accent2": "#C9A24B",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted copy of Fire Emblem Awakening, as .3ds, .cci or .cia; the USA release is the best tested. The game's size plus about 1 GB free. No PC needed.",
+  "Setup": [
+   "Copy your game file to the phone, for example into Download.",
+   "Press Install here, then Start. This is the 3comp app: one app for all the Pokémon and Fire Emblem 3DS games in Cove's list, so you install it once.",
+   "Add your game in 3comp and follow its steps: the game file, then its update and DLC if you have them.",
+   "Press \"Set Up\". It converts the game on the phone, usually in 5 to 20 minutes. Keep 3comp open and the phone charging.",
+   "Press Play. Next time, pick the game in 3comp's own list."
+  ]
+ },
+ {
+  "Id": "fefates",
+  "Name": "Fire Emblem Fates",
+  "Short": "FEF",
+  "Repo": "teton-dev/3comp",
+  "Accent": "#6A2C4F",
+  "Accent2": "#B9C4DA",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted copy of Fire Emblem Fates, as .3ds, .cci or .cia; the USA release is the best tested. The game's size plus about 1 GB free. No PC needed. The Special Edition is the tested one.",
+  "Setup": [
+   "Copy your game file to the phone, for example into Download.",
+   "Press Install here, then Start. This is the 3comp app: one app for all the Pokémon and Fire Emblem 3DS games in Cove's list, so you install it once.",
+   "Add your game in 3comp and follow its steps: the game file, then its update and DLC if you have them.",
+   "Press \"Set Up\". It converts the game on the phone, usually in 5 to 20 minutes. Keep 3comp open and the phone charging.",
+   "Press Play. Next time, pick the game in 3comp's own list."
+  ]
+ },
+ {
+  "Id": "feechoes",
+  "Name": "Fire Emblem Echoes: Shadows of Valentia",
+  "Short": "FEE",
+  "Repo": "teton-dev/3comp",
+  "Accent": "#7B4A2B",
+  "Accent2": "#7FB08A",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted copy of Fire Emblem Echoes: Shadows of Valentia, as .3ds, .cci or .cia; the USA release is the best tested. The game's size plus about 1 GB free. No PC needed.",
+  "Setup": [
+   "Copy your game file to the phone, for example into Download.",
+   "Press Install here, then Start. This is the 3comp app: one app for all the Pokémon and Fire Emblem 3DS games in Cove's list, so you install it once.",
+   "Add your game in 3comp and follow its steps: the game file, then its update and DLC if you have them.",
+   "Press \"Set Up\". It converts the game on the phone, usually in 5 to 20 minutes. Keep 3comp open and the phone charging.",
+   "Press Play. Next time, pick the game in 3comp's own list."
+  ]
+ },
+ {
+  "Id": "albw",
+  "Name": "A Link Between Worlds",
+  "Short": "ALBW",
+  "Repo": "gminustwo/albs",
+  "Accent": "#3C8B4B",
+  "Accent2": "#7A4FB0",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted A Link Between Worlds (USA, Europe or Japan) as .3ds, .cci, .cxi or .zcci, and a PC once. The app is called A Link Between Screens and is an early version.",
+  "Setup": [
+   "On the PC, download the same version from the project page, start it and choose your game file.",
+   "On its GAME tab, press \"Build for Android\" (a few minutes). It makes a folder called recomp-android in user/albw.",
+   "Copy your game file and the recomp-android folder to the phone, for example into Download.",
+   "Press Install here, then Start. On the GAME tab, \"Browse...\" takes your game file and \"Import the native code...\" takes the recomp-android folder.",
+   "Press Play. Touch controls are built in."
+  ]
+ },
+ {
+  "Id": "sm3dl",
+  "Name": "Super Mario 3D Land",
+  "Short": "SM3DL",
+  "Repo": "gminustwo/3DNewLand",
+  "Accent": "#D43A2F",
+  "Accent2": "#F2B632",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted Super Mario 3D Land as .3ds, .cci, .cxi or .zcci, and a PC once. For the USA it must be revision 1, for Europe revision 2. The app is called 3DNewLand.",
+  "Setup": [
+   "On the PC, download the same version from the project page, start it and choose your game file.",
+   "On its GAME tab, press \"Build for Android\" (a few minutes). It makes a folder called recomp-android in user/nl.",
+   "Copy your game file and the recomp-android folder to the phone, for example into Download.",
+   "Press Install here, then Start. On the GAME tab, \"Browse...\" takes your game file and \"Choose recomp-android...\" takes the folder.",
+   "Press Play. At the title screen, press A or Start."
+  ]
+ },
+ {
+  "Id": "msr",
+  "Name": "Metroid: Samus Returns",
+  "Short": "MSR",
+  "Repo": "gminustwo/msr2ds",
+  "Accent": "#C4562B",
+  "Accent2": "#4FA38A",
+  "Platform": "3DS",
+  "Needs": "Your own decrypted Metroid: Samus Returns (USA, Europe or Japan) as .3ds, .cci, .cxi, .zcci or .zcxi, and a PC once. It has touch controls, but plays best with a controller. The app is called msr2ds.",
+  "Setup": [
+   "On the PC, download the same version from the project page, start it and choose your game file.",
+   "On its Game tab, press \"Build for Android\" (a few minutes). It makes a folder called recomp-android in user/msr.",
+   "Copy your game file and the recomp-android folder to the phone, for example into Download.",
+   "Press Install here, then Start once. On the Game tab, tap \"Open the user folder in Files\".",
+   "Copy your game file into that user folder, and recomp-android into its msr folder.",
+   "Start the app again and press Play."
+  ]
+ }
+]
