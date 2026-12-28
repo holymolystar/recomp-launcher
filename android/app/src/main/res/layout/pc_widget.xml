@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_bg" android:orientation="vertical" android:padding="12dp">
+<LinearLayout android:id="@+id/head" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center_vertical" android:orientation="vertical" android:paddingStart="8dp" android:paddingEnd="8dp">
+<TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Cove" android:textColor="#F3F1FF" android:textSize="18sp" android:textStyle="bold"/>
+<TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Tap to connect your PC" android:textColor="#A9A6C4" android:textSize="13sp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<ImageButton android:id="@+id/prev" style="@style/WBtn" android:src="@drawable/w_prev" android:contentDescription="Previous song"/>
+<ImageButton android:id="@+id/play" style="@style/WBtn" android:src="@drawable/w_play" android:contentDescription="Play or pause"/>
+<ImageButton android:id="@+id/next" style="@style/WBtn" android:src="@drawable/w_next" android:contentDescription="Next song"/>
+</LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<ImageButton android:id="@+id/down" style="@style/WBtn" android:src="@drawable/w_down" android:contentDescription="Volume down"/>
+<ImageButton android:id="@+id/mute" style="@style/WBtn" android:src="@drawable/w_mute" android:contentDescription="Mute"/>
+<ImageButton android:id="@+id/up" style="@style/WBtn" android:src="@drawable/w_up" android:contentDescription="Volume up"/>
+</LinearLayout></LinearLayout>
